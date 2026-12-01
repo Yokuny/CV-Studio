@@ -1,7 +1,7 @@
 # Busca e avaliação de vagas — Tasks
 
 **Design**: `.specs/features/job-search/design.md`
-**Status**: In Progress
+**Status**: Done
 
 Um commit por task na branch `feat/job-search` (aceito pelo usuário em 2026-12-01); push e PR só no
 gate final do `AGENTS.md`.

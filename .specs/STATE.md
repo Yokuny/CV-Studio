@@ -102,6 +102,14 @@ a entrada abaixo é o resumo. Decisão nova entra no fim, com o próximo número
 - **Date**: 2026-10-09
 - **Status**: active
 
+### AD-013
+- **Decision**: Busca, avaliação de fit, revisão independente, entrevista e upskill (adaptados do ai-job-search, MIT) ficam na skill `cv-studio`; o único código novo é determinístico: `pnpm cv job check` (guard de integridade da descrição de vaga, porte do `posting_guard.py` sem dependência nova) e `pnpm cv job show`. Perfil de busca e relatórios ficam em `content/` (`perfil.md`, `busca/`, `entrevistas/`, `upskill/`), fora do Git; a shortlist não é cadastrada sem escolha do usuário e a nota de fit só aparece nos relatórios.
+- **Reason**: manter a IA só no editor (AD-004) e checar de forma determinística o texto de terceiros antes que ele chegue ao agente, sem criar estado novo no banco antes do funil.
+- **Trade-off**: o guard é consultivo e não pega manipulação escrita de forma natural; a memória da busca depende dos relatórios em `content/busca/`.
+- **Scope**: `apps/api/src/posting-guard.ts`, `apps/api/scripts/cv.ts`, `.agents/skills/cv-studio`, `.gitignore`.
+- **Date**: 2026-12-01
+- **Status**: active
+
 ## Handoff
 
 _Nada pendente._

@@ -14,23 +14,27 @@ _Nada em andamento._
 
 _Nenhum._
 
-## Features (1)
+## Features (2)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
+| [Busca e avaliação de vagas](features/job-search/feature.md) | Busca de vagas pela skill, avaliação de fit, revisão independente, entrevista, upskill e o guard pnpm cv job check. | concluido | 2026-12-01 | `apps/api` `skills` `tests` `docs` | [spec](../.specs/features/job-search) | — |
 | [Harness de documentação para agentes](features/harness-docs/feature.md) | Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI. | concluido | 2026-10-22 | `harness` `docs` `skills` `infra` | — | — |
 
 ## Por área
 
-- **`docs`** — [harness-docs](features/harness-docs/feature.md)
+- **`apps/api`** — [job-search](features/job-search/feature.md)
+- **`docs`** — [job-search](features/job-search/feature.md), [harness-docs](features/harness-docs/feature.md)
 - **`harness`** — [harness-docs](features/harness-docs/feature.md)
 - **`infra`** — [harness-docs](features/harness-docs/feature.md)
-- **`skills`** — [harness-docs](features/harness-docs/feature.md)
+- **`skills`** — [job-search](features/job-search/feature.md), [harness-docs](features/harness-docs/feature.md)
+- **`tests`** — [job-search](features/job-search/feature.md)
 
 ## Decisões recentes
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-013** (2026-12-01, active) — Busca, avaliação de fit, revisão independente, entrevista e upskill (adaptados do ai-job-search, MIT) ficam na skill `cv-studio`; o único có
 - **AD-012** (2026-10-09, active) — Currículos, pitches, vagas e credenciais ficam só na máquina de cada pessoa (`content/cv/*`, `data/`, `output/`, `.env.local` no `.gitignore
 - **AD-011** (2026-10-08, active) — Candidatura completa pelo CLI (`pnpm cv job list\|add\|update\|preview\|send`), com a mesma montagem e envio da API; agente só envia com `--yes`
 - **AD-010** (2026-10-08, active) — Renderizador único do currículo (`ResumeMarkdown` + `resume.css` de `packages/core`), usado pela UI e por `apps/api/src/resume-html.ts`, que
@@ -40,7 +44,6 @@ _Nenhum._
 - **AD-006** (2026-10-08, active) — Vagas e envios em `node:sqlite` (`data/cv-studio.db`, journal DELETE, migrações por `user_version`), com exportação/importação CSV.
 - **AD-005** (2026-10-08, active) — Monorepo pnpm `apps/web` + `apps/api` (Express) + `packages/core` (sem `node:*`); no dev a API é carregada pelo SSR do Vite em `/api`, na me
 - **AD-004** (2026-10-07, active (commits da skill retirados por AD-012)) — IA só pela skill `cv-studio` do editor, usando o CLI `pnpm cv`; a UI e a API não chamam modelos nem pedem chaves.
-- **AD-003** (2026-10-07, active (renderizador do anexo e do CLI: AD-010)) — PDF por impressão nativa do navegador com `@page` A4, sem captura raster; texto selecionável e links preservados.
 
 ## Outros documentos
 
