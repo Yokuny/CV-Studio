@@ -82,11 +82,13 @@ pnpm vitest run tests/posting-guard.test.ts tests/cli.test.ts
 
 ## Pendências
 
-- [ ] Nota de fit gravada na vaga e funil na aba Vagas (próxima fatia).
+- [x] Nota de fit gravada na vaga e funil na aba Vagas — feito em `job-tracking`.
 - [ ] Apagar a pasta local `ai-job-search/` depois da última fatia (nunca commitada).
 
 ## Histórico
 
+- 2026-12-01 — A nota de fit passou a ser gravada na vaga e a aparecer no funil da aba Vagas
+  (feature `job-tracking`).
 - 2026-12-01 — Criada: busca, avaliação de fit, revisão independente, entrevista, upskill e
   `pnpm cv job check`/`show` (AD-013).
 

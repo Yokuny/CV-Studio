@@ -1,7 +1,7 @@
 # Nota de fit e funil na aba Vagas — Tasks
 
 **Spec**: `.specs/features/job-tracking/spec.md` (design inline)
-**Status**: In Progress
+**Status**: Done
 
 Um commit por task na branch `feat/job-tracking`; push e PR só no gate final do `AGENTS.md`.
 
