@@ -51,7 +51,9 @@ pnpm cv job check <url>
   procure a mesma vaga na página do empregador e rode o `check` nela; se não der, liste como
   **inacessível** com o erro de uma linha.
 - Uma vaga só é **encerrada** com prova: a página diz que fechou, o prazo passou ou o link redireciona
-  para a listagem. Encerradas não vão para a shortlist.
+  para a listagem (o `check` imprime `Redirecionado para <url>` logo abaixo do veredito; o texto limpo
+  passa a ser a página de destino, não a vaga). Encerradas não vão para a shortlist. HTTP 404 sozinho
+  não é prova: a vaga vai para "Inacessíveis".
 - Guarde de cada vaga: cargo, empresa, local, URL que abre a vaga (não uma listagem com `#fragmento`),
   data de publicação e prazo só se estiverem escritos (nunca deduza), tipo de contratação só se estiver
   escrito.

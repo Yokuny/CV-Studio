@@ -85,6 +85,7 @@ async function jobCheck(source: string | undefined, out: string | undefined) {
   let raw: string;
   let mode: GuardMode = 'auto';
   let name: string;
+  let redirectedTo = '';
   try {
     if (isUrl) {
       const url = new URL(source);
@@ -92,6 +93,8 @@ async function jobCheck(source: string | undefined, out: string | undefined) {
       const response = await fetch(source, { signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       raw = await response.text();
+      // A closed posting often redirects to the company's job list, which would read as "clean".
+      if (response.redirected) redirectedTo = response.url;
       if (response.headers.get('content-type')?.includes('html')) mode = 'html';
     } else {
       name = path.parse(source).name;
@@ -105,6 +108,8 @@ async function jobCheck(source: string | undefined, out: string | undefined) {
 
   const { text, verdict, findings } = guardPosting(raw, mode);
   console.log(verdict);
+  if (redirectedTo)
+    console.log(`Redirecionado para ${redirectedTo} — confira se ainda é a vaga (pode ter sido encerrada).`);
   const quoted: [string, string[]][] = [
     ['Blocos ocultos', findings.hiddenBlocks],
     ['Linhas com forma de instrução', findings.instructionLike],
