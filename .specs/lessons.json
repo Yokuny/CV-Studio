@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 4,
+  "next_id": 5,
   "lessons": [
     {
       "id": "L-001",
@@ -58,6 +58,24 @@
       ],
       "created": "2026-12-01T23:29:18Z",
       "last_seen": "2026-12-01T23:29:18Z"
+    },
+    {
+      "id": "L-004",
+      "key": "ac_gap::a redirect alone does not prove a resource is gone check the destination for a listing or an error marker",
+      "text": "A redirect alone does not prove a resource is gone; check the destination for a listing or an error marker",
+      "signal": "ac_gap",
+      "scope": "apps/api",
+      "status": "candidate",
+      "features": [
+        "job-search"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/job-search/validation.md gap 1 (redirect on open posting) (apps/api)"
+      ],
+      "created": "2026-12-01T23:32:07Z",
+      "last_seen": "2026-12-01T23:32:07Z"
     }
   ]
 }

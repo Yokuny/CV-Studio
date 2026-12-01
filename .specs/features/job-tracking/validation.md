@@ -45,7 +45,7 @@ Dados fictícios em pastas temporárias (`CV_STUDIO_CONTENT_DIR`, `CV_STUDIO_DAT
 ## Observações fora do escopo (não corrigidas)
 
 - Gravações feitas pela própria API (outra aba, `curl`) não disparam o evento `jobs` de `apps/api/src/events.ts`
-  no macOS: uma segunda aba aberta não vê a mudança até recarregar. Gravações do CLI disparam. Já era assim antes
+  (causa não investigada): uma segunda aba aberta não vê a mudança até recarregar. Gravações do CLI disparam. Já era assim antes
   desta feature (`events.ts` não mudou).
 - `pnpm cv job add` aceita a mesma vaga duas vezes; a skill deduplica contra `job list` antes (`search.md`, passo 2).
 
@@ -53,4 +53,6 @@ Dados fictícios em pastas temporárias (`CV_STUDIO_CONTENT_DIR`, `CV_STUDIO_DAT
 
 `pnpm run check` ok · `npx tsc -b` ok · `pnpm test` 249/250 (a falha é
 `tests/cli.test.ts > não envia sem --yes…`, que precisa do Chromium do `pnpm setup:pdf`, ausente nesta máquina;
-passa no CI) · `npx playwright test -g vagas` 4/4 com `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` · `pnpm docs:check` ok.
+passa no CI) · `npx playwright test -g vagas` 4/4 com `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` (a suíte e2e completa não foi
+rodada, e o CI não roda e2e; o teste novo apaga as vagas do banco de teste `test-results/data`) ·
+`pnpm docs:check` ok.

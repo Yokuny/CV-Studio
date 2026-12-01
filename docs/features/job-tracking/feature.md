@@ -83,7 +83,7 @@ Casos de teste (sucesso e falha) com a evidência: `.specs/features/job-tracking
 
 - [ ] Histórico de status, se um dia o funil precisar contar recusas depois da entrevista.
 - [ ] Gravações feitas pela API não disparam o evento `jobs` (`apps/api/src/events.ts`): uma segunda aba não
-  vê a mudança até recarregar. Anterior a esta feature.
+  vê a mudança até recarregar (causa não investigada). Anterior a esta feature.
 
 ## Histórico
 

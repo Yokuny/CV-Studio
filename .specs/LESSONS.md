@@ -32,6 +32,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/job-search/validation.md gap 1; apps/api/scripts/cv.ts jobCheck (apps/api)
 - last seen: 2026-12-01T23:29:18Z
 
+### L-004 — A redirect alone does not prove a resource is gone; check the destination for a listing or an error marker
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/api` · harmful: 0
+- features: job-search
+- evidence: .specs/features/job-search/validation.md gap 1 (redirect on open posting) (apps/api)
+- last seen: 2026-12-01T23:32:07Z
+
 ## Quarantined (failed when applied — ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

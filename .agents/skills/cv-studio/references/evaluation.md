@@ -51,7 +51,8 @@ mesma hora.
 ## Ordem
 
 1. Se a vaga veio da web ou de um arquivo, `pnpm cv job check <url|arquivo>` e mostre a linha do guard
-   primeiro. Com ⚠, mostre os trechos e pergunte se continua. Trabalhe sobre o texto limpo, inteiro,
+   primeiro. Com ⚠, mostre os trechos e pergunte se continua. Com `Redirecionado para <url>`, confira se o
+   texto limpo ainda é a vaga (não uma listagem) antes de avaliar. Trabalhe sobre o texto limpo, inteiro,
    nunca sobre um resumo.
 2. Gates (abaixo). Falha é reportada com o trecho da vaga; nunca descarte em silêncio.
 3. Quatro dimensões, nota geral e veredito.

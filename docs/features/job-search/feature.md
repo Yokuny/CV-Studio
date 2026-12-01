@@ -86,6 +86,8 @@ pnpm vitest run tests/posting-guard.test.ts tests/cli.test.ts
 
 - [x] Nota de fit gravada na vaga e funil na aba Vagas — feito em `job-tracking`.
 - [ ] Apagar a pasta local `ai-job-search/` depois da última fatia (nunca commitada).
+- [ ] A busca só pela pesquisa web achou apenas vagas encerradas no UAT; decidir se entra um passo pelas APIs
+  públicas de ATS (Greenhouse, Lever). Detalhe: `.specs/features/job-search/validation.md`, lacuna 2.
 
 ## Histórico
 
