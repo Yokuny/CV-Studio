@@ -9,8 +9,10 @@ output/
 *.local
 *.tsbuildinfo
 
-# Personal files stay on each machine: every user keeps their own resumes, pitches,
-# jobs database and email credentials. Only the empty content/cv folder is shared.
+# Personal files stay on each machine: every user keeps their own resumes, pitches, search
+# profile and reports, jobs database and email credentials. Only the empty content/cv folder is shared.
+content/*
+!content/cv/
 content/cv/*
 !content/cv/.gitkeep
 data/
