@@ -72,10 +72,24 @@ describe('pnpm cv job', () => {
     const added = cv('job', 'add', '--resume', 'base', '--company', 'Acme', '--role', 'Backend', '--email', 'a@b.co');
     expect(added.status).toBe(0);
     expect(added.stdout).toMatch(/#2 {2}Backend — Acme {2}\[Rascunho\]/);
-    const updated = cv('job', 'update', '2', '--recruiter', 'Ana');
+    const updated = cv('job', 'update', '2', '--recruiter', 'Ana', '--fit', '78');
     expect(updated.status).toBe(0);
-    const db = openDatabase(dataDir);
-    expect(db.getJob(2)).toMatchObject({ recruiterName: 'Ana', recruiterEmail: 'a@b.co', status: 'rascunho' });
+    expect(updated.stdout).toMatch(/fit 78 \(Forte\)/);
+    expect(cv('job', 'update', '2', '--fit', '120').stderr).toMatch(/Nota de fit inválida/);
+    let db = openDatabase(dataDir);
+    expect(db.getJob(2)).toMatchObject({
+      recruiterName: 'Ana',
+      recruiterEmail: 'a@b.co',
+      status: 'rascunho',
+      fitScore: 78,
+    });
+    db.close();
+    // Update without --fit keeps the score; --fit "" clears it.
+    cv('job', 'update', '2', '--source', 'LinkedIn');
+    expect(cv('job', 'show', '2').stdout).toMatch(/Fit: +78 \(Forte\)/);
+    cv('job', 'update', '2', '--fit', '');
+    db = openDatabase(dataDir);
+    expect(db.getJob(2)?.fitScore).toBeNull();
     db.close();
   });
 
