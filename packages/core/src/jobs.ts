@@ -105,8 +105,16 @@ export function parseJob(value: unknown): JobInput | string {
   const status = v.status ?? 'rascunho';
   if (!jobStatuses.includes(status as JobStatus)) return 'Status inválido.';
   job.status = status as JobStatus;
-  const fit = v.fitScore ?? null;
-  const fitScore = fit === null || fit === '' ? null : Number(fit);
+  // Only a number or a string of digits counts; Number() would turn " ", true or "0x10" into a score.
+  const fit = typeof v.fitScore === 'string' ? v.fitScore.trim() : (v.fitScore ?? null);
+  const fitScore =
+    fit === null || fit === ''
+      ? null
+      : typeof fit === 'number'
+        ? fit
+        : typeof fit === 'string' && /^\d+$/.test(fit)
+          ? Number(fit)
+          : Number.NaN;
   if (fitScore !== null && !(Number.isInteger(fitScore) && fitScore >= 0 && fitScore <= 100))
     return 'Nota de fit inválida (use um inteiro de 0 a 100).';
   job.fitScore = fitScore;

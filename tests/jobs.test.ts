@@ -16,9 +16,13 @@ describe('nota de fit', () => {
   it('aceita inteiro de 0 a 100 ou vazio', () => {
     expect(parseJob({ role: 'Dev', fitScore: 0 })).toMatchObject({ fitScore: 0 });
     expect(parseJob({ role: 'Dev', fitScore: '87' })).toMatchObject({ fitScore: 87 });
+    expect(parseJob({ role: 'Dev', fitScore: ' 87 ' })).toMatchObject({ fitScore: 87 });
     expect(parseJob({ role: 'Dev', fitScore: '' })).toMatchObject({ fitScore: null });
+    expect(parseJob({ role: 'Dev', fitScore: '  ' })).toMatchObject({ fitScore: null });
     expect(parseJob({ role: 'Dev' })).toMatchObject({ fitScore: null });
-    for (const bad of [101, -1, 7.5, 'alto']) expect(parseJob({ role: 'Dev', fitScore: bad })).toMatch(/Nota de fit/);
+    // Number() would accept these as 1, 0, 16 and 10.
+    for (const bad of [101, -1, 7.5, 'alto', true, false, [], '0x10', '1e1', Number.NaN])
+      expect(parseJob({ role: 'Dev', fitScore: bad })).toMatch(/Nota de fit/);
   });
 
   it('usa as faixas da avaliação da skill', () => {
