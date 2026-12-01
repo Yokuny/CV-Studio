@@ -18,6 +18,18 @@ content/cv/
 - **`.pitch.md`:** texto puro (sem Markdown nem HTML), até 20000 caracteres, enviado como corpo do email da candidatura. Variáveis preenchidas pela vaga no envio: `{{empresa}}`, `{{cargo}}`, `{{recrutadora}}` e `{{nome}}` (H1 do currículo). Outras variáveis são erro no `pnpm cv check`. Sem arquivo próprio, a versão usa `base.pitch.md`. **Limite de 20:** ao gravar um pitch novo além de 20 (sem contar o base), o mais antigo por data de modificação é apagado de vez; a versão volta a usar o pitch base.
 - **`.layout.json`:** se faltar ou for inválido, vale o layout padrão. Tokens e faixas estão em `packages/core/src/model.ts` (`defaultLayout`, `layoutRanges`, `fonts`, `elementColorGroups`, `elementFontGroups`). `blockAlignments` guarda o alinhamento de trechos por posição no Markdown, com o texto original em `source`. Se o trecho mudar, o alinhamento é descartado sem afetar outro texto.
 
+## Outros arquivos pessoais em `content/`
+
+Fora do Git como `content/cv` (o `.gitignore` ignora `content/*`), lidos e escritos só por você; a interface não os mostra.
+
+```text
+content/
+  perfil.md                     # perfil de busca: idiomas, local, autorização, cargos-alvo, objetivos (evaluation.md)
+  busca/<AAAA-MM-DD>.md         # relatórios de busca; também a memória das vagas já vistas (search.md)
+  entrevistas/<id>-<etapa>.md   # pacotes de preparação (interview.md)
+  upskill/<AAAA-MM-DD>.md       # relatórios de lacunas e plano de estudo (upskill.md)
+```
+
 ## CLI (`pnpm cv`)
 
 Usa as mesmas regras da API local (`apps/api/src/repository.ts`, `apps/api/src/check.ts`).
@@ -31,6 +43,8 @@ Usa as mesmas regras da API local (`apps/api/src/repository.ts`, `apps/api/src/c
 | `pnpm cv pdf <slug> [--check]` | Gera `output/pdf/<slug>.pdf` (fora do Git) com o layout da versão; informa páginas e avisos (texto passando da margem, item/linha de tabela maior que uma página). Com `--check`, exit ≠ 0 se houver aviso |
 | `pnpm cv job list` | Lista as vagas: id, cargo, empresa, status, versão e email |
 | `pnpm cv job add --resume <slug> --company "…" --role "…" [--recruiter "…"] [--email …] [--url …] [--source …] [--subject "…"] [--notes-file <arquivo>]` | Cadastra a vaga como **Rascunho** (mesma validação da interface) e imprime o id |
+| `pnpm cv job show <id>` | Mostra todos os campos da vaga, inclusive a descrição gravada em `notes` |
+| `pnpm cv job check <url\|arquivo> [--out <arquivo>]` | Lê a vaga (baixa a URL ou lê o arquivo HTML/texto), remove conteúdo oculto e caracteres invisíveis, imprime primeiro a linha `guard:` (limpo, ⚠ com os trechos suspeitos ou recusado) e grava o texto limpo (padrão em `output/vagas/`). Saída 0 com ou sem ⚠, 1 sem texto, 2 erro de leitura |
 | `pnpm cv job update <id> [mesmos campos]` | Altera os campos informados; status e data de candidatura seguem os envios |
 | `pnpm cv job preview <id>` | Mostra De, Para, Assunto, Anexo (com páginas), pitch preenchido e pendências; grava o PDF em `output/pdf/` |
 | `pnpm cv job send <id> [--yes]` | Sem `--yes`: mostra a prévia e sai com código 2, sem enviar. Com `--yes`: envia por SMTP com o PDF anexado, se não houver pendências e a conta estiver conectada |
@@ -73,7 +87,7 @@ A aba **Vagas** guarda as candidaturas em `data/cv-studio.db` (SQLite nativo do 
 
 ## Git
 
-O repositório guarda só código, skill e documentação. `content/cv/*`, `data/`, `output/` e `.env.local` estão no `.gitignore`: nunca faça commit, `git add -f` ou push deles, e não há histórico para recuperar o que for apagado. Código só é commitado quando o usuário pedir.
+O repositório guarda só código, skill e documentação. `content/*` (currículos, perfil e relatórios), `data/`, `output/` e `.env.local` estão no `.gitignore`: nunca faça commit, `git add -f` ou push deles, e não há histórico para recuperar o que for apagado. Código só é commitado quando o usuário pedir.
 
 ## Impressão
 

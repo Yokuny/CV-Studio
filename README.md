@@ -17,6 +17,14 @@ Basta colar a descrição de uma vaga no chat do agente. O protocolo fica em `AG
 
 Exemplo de pedido: “Candidate-me a esta vaga de Backend Node na Acme, recrutadora Ana Souza (ana@acme.com): […descrição…]. Adapte o currículo e o pitch e me mostre a prévia antes de enviar.”
 
+Antes de escrever, a IA mostra uma **avaliação de fit** (gates de idioma, elegibilidade e local; nota de 0 a 100 em técnica, experiência, cultura e carreira; veredito) e, depois de escrever, faz uma **revisão independente** do CV e do pitch contra invenção de fatos e frases copiadas da vaga. Ela também pode:
+
+- **procurar vagas** (“procure vagas de backend remoto”): busca na web a partir do seu perfil (`content/perfil.md`), descarta as que você já viu ou cadastrou e entrega uma shortlist pontuada em `content/busca/`;
+- **preparar entrevistas** de uma vaga cadastrada, com simulação no chat (`content/entrevistas/`);
+- **montar um plano de upskill** com as lacunas das vagas que você persegue (`content/upskill/`).
+
+Toda vaga lida da web ou de arquivo passa por `pnpm cv job check`, que remove texto oculto e caracteres invisíveis e avisa (⚠) quando há instruções escondidas para a IA. Essas funcionalidades foram adaptadas do projeto aberto [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) (MIT).
+
 ## Executar
 
 Node.js 24+ (usa o SQLite nativo do Node) e pnpm 11.11.0.
@@ -41,6 +49,10 @@ As versões aparecem em abas abaixo do header. **+ Nova Versão** fica no final 
 apps/web/                # interface (Vite + React)
 apps/api/                # API local Express e CLI `pnpm cv`
 packages/core/           # modelo e regras compartilhados
+content/perfil.md        # perfil de busca (fora do Git): idiomas, local, cargos-alvo, objetivos
+content/busca/           # relatórios de busca de vagas (fora do Git)
+content/entrevistas/     # preparação para entrevistas (fora do Git)
+content/upskill/         # relatórios de lacunas e plano de estudo (fora do Git)
 content/cv/              # seus currículos e pitches (fora do Git; só .gitkeep é versionado)
   base.md                # currículo base: a fonte dos seus fatos (`pnpm cv init`)
   base.layout.json       # tokens de design
@@ -65,6 +77,8 @@ pnpm cv check backend-node                          # valida Markdown, layout e 
 pnpm cv pdf backend-node --check                    # gera output/pdf/backend-node.pdf com o layout da versão
 pnpm cv job add --resume backend-node --company "Acme" --role "Backend Node" --recruiter "Ana" --email ana@acme.com
 pnpm cv job list                                    # vagas e status
+pnpm cv job show 1                                  # todos os campos da vaga, com a descrição
+pnpm cv job check https://exemplo.com/vaga          # limpa e checa a descrição (texto oculto, instruções injetadas)
 pnpm cv job preview 1                               # email como será enviado + PDF
 pnpm cv job send 1 --yes                            # envia (sem --yes, só mostra a prévia)
 ```
@@ -110,12 +124,12 @@ O repositório traz só o código, a skill e a documentação. Estes caminhos es
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `content/cv/*` (exceto `.gitkeep`) | currículo base, versões, layouts, nomes e pitches |
+| `content/*` (exceto `content/cv/.gitkeep`) | currículo base, versões, layouts, nomes e pitches; perfil de busca e relatórios de busca, entrevista e upskill |
 | `data/` | banco de vagas e envios, credenciais de email |
-| `output/` | PDFs gerados pelo CLI |
+| `output/` | PDFs e textos de vaga gerados pelo CLI |
 | `.env.local` | client ID Microsoft do Outlook |
 
-A interface, o CLI e a skill gravam e apagam esses arquivos sem commit. Não há histórico no Git: para guardar ou levar a outro computador, copie `content/cv` e `data/cv-studio.db` (ou exporte as vagas em CSV pela aba Vagas). As credenciais de email não se copiam; conecte a conta de novo em cada máquina.
+A interface, o CLI e a skill gravam e apagam esses arquivos sem commit. Não há histórico no Git: para guardar ou levar a outro computador, copie `content/` e `data/cv-studio.db` (ou exporte as vagas em CSV pela aba Vagas). As credenciais de email não se copiam; conecte a conta de novo em cada máquina.
 
 Para contribuir com o projeto, faça commit só de código, testes e documentação. Os testes unitários e do CLI usam pastas temporárias (`CV_STUDIO_CONTENT_DIR`, `CV_STUDIO_DATA_DIR`) e não precisam dos seus arquivos. O e2e (`pnpm run test:e2e`) ainda edita e restaura o `content/cv` local e espera o currículo base do mantenedor.
 

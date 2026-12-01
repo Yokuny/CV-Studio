@@ -12,6 +12,7 @@ import { openDatabase } from '../src/db';
 import { mailAccount } from '../src/mail';
 import { contentRoot, dataRoot, repoRoot } from '../src/paths';
 import { closePdfBrowser, renderPdf } from '../src/pdf';
+import { type GuardMode, guardPosting } from '../src/posting-guard';
 import { resumeFiles } from '../src/repository';
 
 const root = contentRoot;
@@ -24,6 +25,10 @@ const usage = `Uso:
   pnpm cv check [slug]                           Valida Markdown, layout, meta e pitch
   pnpm cv pdf <slug> [--check]                   Gera output/pdf/<slug>.pdf com o layout da versão
   pnpm cv job list                               Lista as vagas de data/cv-studio.db
+  pnpm cv job show <id>                          Mostra todos os campos da vaga, inclusive as notas
+  pnpm cv job check <url|arquivo> [--out <arquivo>]
+                                                 Limpa e checa a descrição da vaga (conteúdo oculto, caracteres
+                                                 invisíveis, instruções) e grava o texto em output/vagas/
   pnpm cv job add --resume <slug> --company "…" --role "…" [--recruiter "…"] [--email …]
                   [--phone "(11) 99999-9999"] [--url …] [--source …] [--subject "…"] [--notes-file <arquivo>]
                                                  Cadastra a vaga como rascunho
@@ -64,7 +69,77 @@ async function jobInput(values: Record<string, string | boolean | undefined>, cu
   return parseJob(input);
 }
 
+/**
+ * Reads a posting from an http(s) URL or a local file, removes hidden content and invisible characters, prints the
+ * verdict and the quoted findings, and writes the cleaned text. Exit 0 with or without ⚠ (advisory), 1 when no text
+ * is left, 2 when the posting cannot be read or the text cannot be written.
+ */
+async function jobCheck(source: string | undefined, out: string | undefined) {
+  if (!source) {
+    console.log(usage);
+    return 1;
+  }
+  const cwd = process.env.INIT_CWD ?? process.cwd();
+  const isUrl = /^https?:\/\//i.test(source);
+  let raw: string;
+  let mode: GuardMode = 'auto';
+  let name: string;
+  try {
+    if (isUrl) {
+      const url = new URL(source);
+      name = `${url.host}${url.pathname}`;
+      const response = await fetch(source, { signal: AbortSignal.timeout(20000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      raw = await response.text();
+      if (response.headers.get('content-type')?.includes('html')) mode = 'html';
+    } else {
+      name = path.parse(source).name;
+      raw = await fs.readFile(path.resolve(cwd, source), 'utf8');
+      if (/\.html?$/i.test(source)) mode = 'html';
+    }
+  } catch (error) {
+    console.error(`Não foi possível ler ${source}: ${(error as Error).message}`);
+    return 2;
+  }
+
+  const { text, verdict, findings } = guardPosting(raw, mode);
+  console.log(verdict);
+  const quoted: [string, string[]][] = [
+    ['Blocos ocultos', findings.hiddenBlocks],
+    ['Linhas com forma de instrução', findings.instructionLike],
+    ['Texto em caracteres invisíveis', findings.invisibleText],
+    ['URLs ocultas', findings.hiddenUrls],
+    ['Palavras com alfabetos misturados', findings.homoglyphRuns],
+  ];
+  for (const [label, items] of quoted)
+    console.log(`${label} (${items.length}):${items.map((i) => `\n  - "${i}"`).join('')}`);
+  const removed = Object.entries(findings.invisibleChars).map(([kind, n]) => `${kind}=${n}`);
+  console.log(`Caracteres invisíveis removidos: ${removed.join(', ') || 'nenhum'}`);
+  console.log(`Caracteres invisíveis dentro de palavras: ${findings.invisibleFlagged}`);
+  console.log(`URLs visíveis: ${findings.visibleUrlCount}`);
+
+  const file = out ? path.resolve(cwd, out) : path.join(repoRoot, 'output/vagas', `${slugify(name) || 'vaga'}.txt`);
+  const shown = file.startsWith(`${repoRoot}${path.sep}`) ? path.relative(repoRoot, file) : file;
+  try {
+    if (!text) {
+      // A cleaned posting left by an earlier run must never be read as this one.
+      await fs.rm(file, { force: true });
+      console.log('Nada gravado: não sobrou texto para avaliar.');
+      return 1;
+    }
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, `${text}\n`);
+  } catch (error) {
+    console.error(`Não foi possível gravar ${shown}: ${(error as Error).message}`);
+    return 2;
+  }
+  console.log(`Texto limpo gravado em ${shown}`);
+  return 0;
+}
+
 async function jobCommand(sub: string | undefined, positionals: string[], values: Record<string, unknown>) {
+  // The check reads only the posting: it does not need the jobs database.
+  if (sub === 'check') return jobCheck(positionals[0], values.out as string | undefined);
   const db = openDatabase(dataRoot);
   const mail = mailAccount(dataRoot);
   const deps = { db, files, mail, renderPdf: printVersion(files) };
@@ -115,6 +190,28 @@ async function jobCommand(sub: string | undefined, positionals: string[], values
       const jobs = db.listJobs();
       for (const j of jobs) console.log(describe(j));
       if (!jobs.length) console.log('Nenhuma vaga cadastrada.');
+      return 0;
+    }
+    if (sub === 'show') {
+      const j = job();
+      const fields: [string, string | null][] = [
+        ['Empresa', j.company],
+        ['Cargo', j.role],
+        ['Status', jobStatusLabels[j.status]],
+        ['Versão', j.resumeId],
+        ['Recrutador(a)', j.recruiterName],
+        ['Email', j.recruiterEmail],
+        ['Telefone', j.recruiterPhone],
+        ['Link', j.jobUrl],
+        ['Origem', j.source],
+        ['Assunto', j.subject],
+        ['Enviada em', j.appliedAt],
+        ['Criada em', j.createdAt],
+        ['Atualizada em', j.updatedAt],
+      ];
+      console.log(`#${j.id}  ${jobTitle(j)}`);
+      for (const [label, value] of fields) console.log(`${`${label}:`.padEnd(15)}${value || '—'}`);
+      console.log(`----- notas -----\n${j.notes.trimEnd() || '—'}\n-----------------`);
       return 0;
     }
     if (sub === 'add') {
@@ -193,6 +290,7 @@ async function main() {
       subject: { type: 'string' },
       'notes-file': { type: 'string' },
       file: { type: 'string' },
+      out: { type: 'string' },
     },
   });
   if (command === 'init') {

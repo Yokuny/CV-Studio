@@ -2,6 +2,29 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "job-search",
+      "feature": "Busca e avaliação de vagas",
+      "descricao": "Busca de vagas pela skill, avaliação de fit, revisão independente, entrevista, upskill e o guard pnpm cv job check.",
+      "data": "2026-12-01",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "skills",
+        "tests",
+        "docs"
+      ],
+      "decisoes": [
+        "AD-004",
+        "AD-012",
+        "AD-013"
+      ],
+      "spec": [
+        ".specs/features/job-search"
+      ],
+      "planos": [],
+      "doc": "features/job-search/feature.md"
+    },
+    {
       "slug": "harness-docs",
       "feature": "Harness de documentação para agentes",
       "descricao": "Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI.",
@@ -95,6 +118,12 @@
       "id": "AD-012",
       "decisao": "Currículos, pitches, vagas e credenciais ficam só na máquina de cada pessoa (`content/cv/*`, `data/`, `output/`, `.env.local` no `.gitignore",
       "data": "2026-10-09",
+      "status": "active"
+    },
+    {
+      "id": "AD-013",
+      "decisao": "Busca, avaliação de fit, revisão independente, entrevista e upskill (adaptados do ai-job-search, MIT) ficam na skill `cv-studio`; o único có",
+      "data": "2026-12-01",
       "status": "active"
     }
   ]
