@@ -5,8 +5,8 @@ estudo com recursos reais. Adaptada do ai-job-search (MIT).
 
 ## Modos
 
-- **Agregado** (sem vaga indicada): vagas cadastradas (`pnpm cv job list` e `pnpm cv job show <id>`
-  para a descrição) mais as vagas das shortlists em `content/busca/` com nota ≥45 (Moderada para cima).
+- **Agregado** (sem vaga indicada): vagas cadastradas (`pnpm cv job list` mostra a nota de fit gravada;
+  `pnpm cv job show <id>`, a descrição) mais as vagas das shortlists em `content/busca/` com nota ≥45 (Moderada para cima).
   Tire as que falharam no gate de local ou idioma e diga quantas; ALERTA fica.
 - **Por vaga** (id cadastrado, URL ou texto): só os requisitos daquela vaga. URL ou texto passa antes por
   `pnpm cv job check`.
@@ -14,8 +14,8 @@ estudo com recursos reais. Adaptada do ai-job-search (MIT).
 ## 1. Diferença de habilidades
 
 - **Agregado:** junte duplicados (empresa+cargo). Use as lacunas já registradas nas shortlists; só infira
-  de cargo e descrição quando não houver lacuna registrada. Pese cada vaga por `(100 − nota)/100`; vaga
-  sem nota pesa 1 e é contada à parte. Pontuação da habilidade = soma dos pesos das vagas em que aparece.
+  de cargo e descrição quando não houver lacuna registrada. Pese cada vaga por `(100 − nota)/100`, preferindo a
+  nota gravada na vaga à do relatório; vaga sem nota pesa 1 e é contada à parte. Pontuação da habilidade = soma dos pesos das vagas em que aparece.
 - **Por vaga:** obrigatórias antes de desejáveis, em ordem alfabética dentro de cada grupo.
 - Tire o que já está no `base.md`, com tolerância ("Python" cobre "scripts em Python").
 

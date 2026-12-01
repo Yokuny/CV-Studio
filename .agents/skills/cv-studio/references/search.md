@@ -106,7 +106,7 @@ Pergunte quais números seguir. Nada é cadastrado sem escolha.
 - **Guardar para depois:** cadastre como Rascunho na versão base, com o texto limpo que o `job check`
   gravou:
   ```sh
-  pnpm cv job add --resume base --role "<cargo>" [--company "<empresa>"] --url <link> --source "<portal ou site>" --notes-file <texto limpo>
+  pnpm cv job add --resume base --role "<cargo>" [--company "<empresa>"] --url <link> --source "<portal ou site>" --fit <nota da triagem> --notes-file <texto limpo>
   ```
   `notes` tem limite de 10000 caracteres: passando disso, grave requisitos e responsabilidades sem
   resumir com palavras suas.

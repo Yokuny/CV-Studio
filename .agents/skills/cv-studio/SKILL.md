@@ -43,9 +43,9 @@ Não existe terceiro estado. Nada entra no CV sem estar no base ou ter sido conf
 9. **Revisão independente:** siga "Revisão independente" de `references/writing.md` (grounding, cobertura de termos, armadilhas de eco), aplique o que não inventa fato e valide de novo como no passo 8.
 10. **Cadastrar a vaga:** grave a descrição num arquivo temporário fora do repositório e rode
    ```sh
-   pnpm cv job add --resume <slug> --role "<cargo>" [--company "<empresa>"] [--recruiter "<nome>"] [--email <email>] [--subject "<assunto>"] [--url <link>] [--source "<origem>"] --notes-file <arquivo>
+   pnpm cv job add --resume <slug> --role "<cargo>" [--company "<empresa>"] [--recruiter "<nome>"] [--email <email>] [--subject "<assunto>"] [--url <link>] [--source "<origem>"] --fit <nota geral da avaliação> --notes-file <arquivo>
    ```
-   Corrija campos com `pnpm cv job update <id> …`.
+   Corrija campos com `pnpm cv job update <id> …`. A nota de fit aparece na aba Vagas e alimenta o funil; se o usuário mudar a avaliação, atualize com `--fit`.
 11. **Revisar com o usuário:** relatório (avaliação de fit, itens comprovados com a evidência, lacunas, cobertura de termos, reescritas por eco, principais mudanças, arquivos) e a saída completa de `pnpm cv job preview <id>`. Peça aprovação do CV e do pitch; ajuste e mostre a prévia de novo até aprovar. Se o candidato confirmou fatos novos, ofereça registrá-los no base (fluxo abaixo).
 12. **Enviar:**
     - **Interface:** pare e indique **Vagas → ✈ → Enviar email**.
