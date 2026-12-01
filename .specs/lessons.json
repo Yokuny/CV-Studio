@@ -3,6 +3,61 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 1,
-  "lessons": []
+  "next_id": 4,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "ac_gap::validate numeric input by shape number or digit string before number which turns blanks booleans arrays and hex into numbers",
+      "text": "Validate numeric input by shape (number or digit string) before Number(), which turns blanks, booleans, arrays and hex into numbers",
+      "signal": "ac_gap",
+      "scope": "packages/core",
+      "status": "candidate",
+      "features": [
+        "job-tracking"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "packages/core/src/jobs.ts parseJob; .specs/features/job-tracking/validation.md gap 1 (packages/core)"
+      ],
+      "created": "2026-12-01T23:29:18Z",
+      "last_seen": "2026-12-01T23:29:18Z"
+    },
+    {
+      "id": "L-002",
+      "key": "ac_gap::cover acceptance criteria that live in the ui with a playwright test not only a manual uat",
+      "text": "Cover acceptance criteria that live in the UI with a Playwright test, not only a manual UAT",
+      "signal": "ac_gap",
+      "scope": "apps/web",
+      "status": "candidate",
+      "features": [
+        "job-tracking"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/job-tracking/validation.md gap 2 (ACO-04, ACO-06..08) (apps/web)"
+      ],
+      "created": "2026-12-01T23:29:18Z",
+      "last_seen": "2026-12-01T23:29:18Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::when fetching a url report a redirect to a different page since a closed resource often redirects to a listing that still returns 200",
+      "text": "When fetching a URL, report a redirect to a different page, since a closed resource often redirects to a listing that still returns 200",
+      "signal": "ac_gap",
+      "scope": "apps/api",
+      "status": "candidate",
+      "features": [
+        "job-search"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/job-search/validation.md gap 1; apps/api/scripts/cv.ts jobCheck (apps/api)"
+      ],
+      "created": "2026-12-01T23:29:18Z",
+      "last_seen": "2026-12-01T23:29:18Z"
+    }
+  ]
 }

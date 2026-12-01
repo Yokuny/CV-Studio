@@ -59,7 +59,8 @@ recusada. Não desfaça isso sem antes criar o histórico.
 
 ### `tests`
 
-- `tests/jobs.test.ts` (nota e funil), `tests/api.test.ts` (API, CSV, migração), `tests/cli.test.ts` (`--fit`).
+- `tests/jobs.test.ts` (nota e funil), `tests/api.test.ts` (API, CSV, migração), `tests/cli.test.ts` (`--fit`),
+  `tests/e2e/studio.spec.ts` (diálogo, coluna e funil na aba Vagas).
 
 ### `docs`
 
@@ -69,7 +70,10 @@ recusada. Não desfaça isso sem antes criar o histórico.
 
 ```
 pnpm vitest run tests/jobs.test.ts tests/api.test.ts tests/cli.test.ts
+pnpm run test:e2e -g vagas
 ```
+
+Casos de teste (sucesso e falha) com a evidência: `.specs/features/job-tracking/validation.md`.
 
 - UAT com dados fictícios em pastas temporárias (`CV_STUDIO_CONTENT_DIR`, `CV_STUDIO_DATA_DIR`): `pnpm cv init`,
   algumas vagas com `pnpm cv job add … --fit <n>`, `pnpm run dev`, aba Vagas: mudar um status atualiza o
@@ -78,9 +82,13 @@ pnpm vitest run tests/jobs.test.ts tests/api.test.ts tests/cli.test.ts
 ## Pendências
 
 - [ ] Histórico de status, se um dia o funil precisar contar recusas depois da entrevista.
+- [ ] Gravações feitas pela API não disparam o evento `jobs` (`apps/api/src/events.ts`): uma segunda aba não
+  vê a mudança até recarregar. Anterior a esta feature.
 
 ## Histórico
 
+- 2026-12-01 — Validação: `parseJob` recusa notas que `Number()` aceitava (`" "`, `true`, `[]`, `"0x10"`,
+  `"1e1"`; texto em branco apaga) e o teste e2e cobre diálogo, coluna e funil.
 - 2026-12-01 — Criada: nota de fit na vaga, `--fit` no CLI, coluna, diálogo e funil na aba Vagas.
 
 ## Referências
