@@ -1,4 +1,13 @@
-import { type Job, type JobStatus, jobStatuses, jobStatusLabels, jobTitle, whatsappUrl } from '@cv-studio/core/jobs';
+import {
+  fitVerdict,
+  type Job,
+  type JobStatus,
+  jobFunnel,
+  jobStatuses,
+  jobStatusLabels,
+  jobTitle,
+  whatsappUrl,
+} from '@cv-studio/core/jobs';
 import { mailConnected } from '@cv-studio/core/mail';
 import {
   ArrowDownToLine,
@@ -36,6 +45,40 @@ function StatusSelect({ job }: { job: Job }) {
         ))}
       </SelectContent>
     </Select>
+  );
+}
+
+function FitBadge({ score }: { score: number | null }) {
+  if (score === null) return <span className="job-sub">—</span>;
+  const verdict = fitVerdict(score);
+  return (
+    <span className="job-fit" data-verdict={verdict} title={`Nota de fit ${score}/100: ${verdict}`}>
+      <strong>{score}</strong> {verdict}
+    </span>
+  );
+}
+
+/** Funnel from each job's current status, with conversion rates and the average fit score of each stage. */
+function JobsFunnel({ jobs }: { jobs: Job[] }) {
+  const { stages, rejected, interviewRate, offerRate } = jobFunnel(jobs);
+  const rates = [null, null, interviewRate, offerRate];
+  const top = stages[0].count;
+  return (
+    <section className="jobs-funnel" aria-label="Funil das candidaturas">
+      {[...stages, rejected].map((stage, i) => (
+        <div key={stage.label} className="funnel-stage" data-rejected={stage === rejected ? 'true' : undefined}>
+          <div className="funnel-label">{stage.label}</div>
+          <div className="funnel-count">{stage.count}</div>
+          <div className="funnel-bar">
+            <span style={{ width: `${top ? (stage.count / top) * 100 : 0}%` }} />
+          </div>
+          <div className="job-sub">
+            {rates[i] != null && `${rates[i]}% da etapa anterior · `}
+            {stage.averageFit === null ? 'sem nota' : `fit médio ${stage.averageFit}`}
+          </div>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -88,6 +131,9 @@ function JobRow({ job }: { job: Job }) {
             </span>
           )}
         </div>
+      </TableCell>
+      <TableCell>
+        <FitBadge score={job.fitScore} />
       </TableCell>
       <TableCell>
         <StatusSelect job={job} />
@@ -184,10 +230,7 @@ export function JobsPanel() {
           </Button>
         </div>
       </div>
-      <p className="small-note mb-2">
-        {jobs.length} cadastrada(s) em data/cv-studio.db. {jobs.filter((j) => j.appliedAt).length} com candidatura
-        enviada.
-      </p>
+      {jobs.length > 0 && <JobsFunnel jobs={jobs} />}
       {ready && visible.length === 0 ? (
         <div className="jobs-empty">
           {jobs.length === 0
@@ -201,6 +244,7 @@ export function JobsPanel() {
               <TableHead>Vaga</TableHead>
               <TableHead>Recrutadora</TableHead>
               <TableHead>Currículo</TableHead>
+              <TableHead>Fit</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Candidatura</TableHead>
               <TableHead className="job-actions text-right">Ações</TableHead>

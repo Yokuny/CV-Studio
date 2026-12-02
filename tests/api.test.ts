@@ -165,11 +165,20 @@ describe('API local', () => {
   it('cadastra vagas, monta o email e exporta/importa CSV', async () => {
     const created = await call('jobs', {
       method: 'POST',
-      json: { company: 'Acme, "SA"', role: 'Backend', recruiterName: 'Ana', recruiterEmail: 'ana@acme.com' },
+      json: {
+        company: 'Acme, "SA"',
+        role: 'Backend',
+        recruiterName: 'Ana',
+        recruiterEmail: 'ana@acme.com',
+        fitScore: 72,
+      },
     });
     expect(created.status).toBe(201);
     const job = await created.json();
+    expect(job.fitScore).toBe(72);
     expect((await call('jobs', { method: 'POST', json: { company: 'X' } })).status).toBe(400);
+    const badFit = await call('jobs', { method: 'POST', json: { role: 'X', fitScore: 101 } });
+    expect((await badFit.json()).error).toMatch(/Nota de fit/);
 
     const preview = await (await call(`jobs/${job.id}/preview`)).json();
     expect(preview).toMatchObject({
@@ -191,6 +200,10 @@ describe('API local', () => {
     expect(await imported.json()).toEqual({ imported: 1 });
     const jobs = await (await call('jobs')).json();
     expect(jobs.map((j: { company: string }) => j.company)).toEqual(['Acme, "SA"', 'Acme, "SA"']);
+    expect(jobs.map((j: { fitScore: number | null }) => j.fitScore)).toEqual([72, 72]);
+    // A CSV exported before the fit score column still imports, without a score.
+    const legacy = await call('jobs/import', { method: 'POST', json: { csv: 'company,role\nAntiga,Dev\n' } });
+    expect(await legacy.json()).toEqual({ imported: 1 });
     const invalid = await call('jobs/import', { method: 'POST', json: { csv: 'company,role\nSó empresa,\n' } });
     expect((await invalid.json()).error).toMatch(/Linha 2/);
   });
@@ -257,12 +270,13 @@ describe('banco de dados', () => {
       resumeId: 'base',
       subject: '',
       status: 'rascunho',
+      fitScore: 64,
       notes: '',
       appliedAt: null,
     });
     first.close();
     const second = openDatabase(dataRoot);
-    expect(second.listJobs()).toHaveLength(1);
+    expect(second.listJobs().map((j) => j.fitScore)).toEqual([64]);
     second.close();
     expect((await fs.readdir(dataRoot)).sort()).toEqual(['cv-studio.db']);
   });

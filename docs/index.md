@@ -14,21 +14,24 @@ _Nada em andamento._
 
 _Nenhum._
 
-## Features (2)
+## Features (3)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Busca e avaliação de vagas](features/job-search/feature.md) | Busca de vagas pela skill, avaliação de fit, revisão independente, entrevista, upskill e o guard pnpm cv job check. | concluido | 2026-12-01 | `apps/api` `skills` `tests` `docs` | [spec](../.specs/features/job-search) | — |
+| [Nota de fit e funil na aba Vagas](features/job-tracking/feature.md) | Nota de fit (0–100) gravada na vaga pela skill, pelo CLI ou pelo diálogo, e funil com taxas e nota média na aba Vagas. | concluido | 2026-12-01 | `packages/core` `apps/api` `apps/web` `skills` `tests` `docs` | [spec](../.specs/features/job-tracking) | — |
 | [Harness de documentação para agentes](features/harness-docs/feature.md) | Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI. | concluido | 2026-10-22 | `harness` `docs` `skills` `infra` | — | — |
 
 ## Por área
 
-- **`apps/api`** — [job-search](features/job-search/feature.md)
-- **`docs`** — [job-search](features/job-search/feature.md), [harness-docs](features/harness-docs/feature.md)
+- **`apps/api`** — [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md)
+- **`apps/web`** — [job-tracking](features/job-tracking/feature.md)
+- **`docs`** — [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md), [harness-docs](features/harness-docs/feature.md)
 - **`harness`** — [harness-docs](features/harness-docs/feature.md)
 - **`infra`** — [harness-docs](features/harness-docs/feature.md)
-- **`skills`** — [job-search](features/job-search/feature.md), [harness-docs](features/harness-docs/feature.md)
-- **`tests`** — [job-search](features/job-search/feature.md)
+- **`packages/core`** — [job-tracking](features/job-tracking/feature.md)
+- **`skills`** — [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md), [harness-docs](features/harness-docs/feature.md)
+- **`tests`** — [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md)
 
 ## Decisões recentes
 

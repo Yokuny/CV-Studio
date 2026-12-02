@@ -794,6 +794,48 @@ test('vagas: uma vaga criada pelo CLI aparece sem recarregar a página', async (
     await request.delete(`/api/jobs/${job.id}`, { data: {} });
 });
 
+test('vagas: nota de fit no diálogo, na tabela e no funil', async ({ page, request }) => {
+  // The funnel counts every job, so start from an empty test database (never the user's: playwright.config.ts).
+  for (const job of await (await request.get('/api/jobs')).json())
+    await request.delete(`/api/jobs/${job.id}`, { data: {} });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Visualizar Vagas', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Nova vaga' })).toBeVisible();
+  const funnel = page.getByRole('region', { name: 'Funil das candidaturas' });
+  await expect(funnel).toHaveCount(0);
+
+  const company = `Fit ${id}`;
+  await page.getByRole('button', { name: 'Nova vaga' }).click();
+  await page.getByLabel('Empresa', { exact: true }).fill(company);
+  await page.getByLabel('Cargo *').fill('Backend Node');
+  const fit = page.getByLabel('Nota de fit (0–100)');
+  for (const bad of ['150', '-3', '7.5']) {
+    await fit.fill(bad);
+    await page.getByRole('button', { name: 'Salvar vaga' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+  }
+  await fit.fill('80');
+  await page.getByRole('button', { name: 'Salvar vaga' }).click();
+  const row = page.getByRole('row').filter({ hasText: company });
+  await expect(row).toContainText('80 Forte');
+
+  await request.post('/api/jobs', { data: { resumeId: 'base', role: 'Dados', company: `Sem nota ${id}` } });
+  await request.post('/api/jobs', { data: { resumeId: 'base', role: 'Dados', company: `Fraca ${id}`, fitScore: 40 } });
+  await page.reload();
+  await page.getByRole('button', { name: 'Visualizar Vagas', exact: true }).click();
+  const stage = (label: string) => funnel.locator('.funnel-stage').filter({ hasText: label });
+  await expect(stage('Cadastradas')).toContainText('3');
+  await expect(stage('Cadastradas')).toContainText('fit médio 60');
+  await expect(page.getByRole('row').filter({ hasText: `Sem nota ${id}` })).toContainText('—');
+
+  await page.getByRole('combobox', { name: `Status de Backend Node — ${company}` }).click();
+  await page.getByRole('option', { name: 'Entrevista' }).click();
+  await expect(stage('Entrevistas')).toContainText('1');
+  await expect(stage('Entrevistas')).toContainText('100% da etapa anterior · fit médio 80');
+  for (const job of await (await request.get('/api/jobs')).json())
+    await request.delete(`/api/jobs/${job.id}`, { data: {} });
+});
+
 test('modo estático não oferece vagas', async ({ page }) => {
   await page.goto('http://localhost:4173');
   await expect(page.getByRole('button', { name: /^Export$/ })).toBeEnabled();
