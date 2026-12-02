@@ -14,21 +14,23 @@ _Nada em andamento._
 
 _Nenhum._
 
-## Features (2)
+## Features (3)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Busca e avaliação de vagas](features/job-search/feature.md) | Busca de vagas pela skill, avaliação de fit, revisão independente, entrevista, upskill e o guard pnpm cv job check. | concluido | 2026-12-01 | `apps/api` `skills` `tests` `docs` | [spec](../.specs/features/job-search) | — |
+| [Avisos ao vivo de arquivos e vagas](features/live-events/feature.md) | A API avisa as páginas abertas, por SSE, quando currículos, pitches ou vagas mudam, venham da UI, do CLI ou de um agente. | concluido | 2026-12-01 | `apps/api` `apps/web` `tests` | — | — |
 | [Harness de documentação para agentes](features/harness-docs/feature.md) | Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI. | concluido | 2026-10-22 | `harness` `docs` `skills` `infra` | — | — |
 
 ## Por área
 
-- **`apps/api`** — [job-search](features/job-search/feature.md)
+- **`apps/api`** — [job-search](features/job-search/feature.md), [live-events](features/live-events/feature.md)
+- **`apps/web`** — [live-events](features/live-events/feature.md)
 - **`docs`** — [job-search](features/job-search/feature.md), [harness-docs](features/harness-docs/feature.md)
 - **`harness`** — [harness-docs](features/harness-docs/feature.md)
 - **`infra`** — [harness-docs](features/harness-docs/feature.md)
 - **`skills`** — [job-search](features/job-search/feature.md), [harness-docs](features/harness-docs/feature.md)
-- **`tests`** — [job-search](features/job-search/feature.md)
+- **`tests`** — [job-search](features/job-search/feature.md), [live-events](features/live-events/feature.md)
 
 ## Decisões recentes
 

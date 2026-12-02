@@ -25,6 +25,27 @@
       "doc": "features/job-search/feature.md"
     },
     {
+      "slug": "live-events",
+      "feature": "Avisos ao vivo de arquivos e vagas",
+      "descricao": "A API avisa as páginas abertas, por SSE, quando currículos, pitches ou vagas mudam, venham da UI, do CLI ou de um agente.",
+      "data": "2026-12-01",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "tests"
+      ],
+      "decisoes": [
+        "AD-002",
+        "AD-005",
+        "AD-006",
+        "AD-011"
+      ],
+      "spec": [],
+      "planos": [],
+      "doc": "features/live-events/feature.md"
+    },
+    {
       "slug": "harness-docs",
       "feature": "Harness de documentação para agentes",
       "descricao": "Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI.",
