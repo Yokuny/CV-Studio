@@ -17,6 +17,8 @@
 | Perfil de busca | `content/perfil.md`: idiomas, local, autorização de trabalho, cargos-alvo, objetivos e deal-breakers; preferências, não fatos do currículo |
 | Avaliação de fit | Gates (elegibilidade, idioma, local) + nota 0–100 em quatro dimensões e veredito, feita pela skill antes da candidatura; não é pontuação ATS |
 | Guard | `pnpm cv job check`: limpa a descrição de vaga (conteúdo oculto, caracteres invisíveis) e avisa com ⚠ quando há instruções ou texto escondido |
+| Nota de fit | Nota geral (0–100) da avaliação de fit gravada na vaga (`fitScore`), com o veredito derivado das faixas em `packages/core/src/jobs.ts` |
+| Funil | Painel da aba Vagas: cadastradas → candidaturas → entrevistas → ofertas (e recusadas), pelo status atual, com taxas e nota média por etapa |
 | Shortlist | Vagas novas da busca, pontuadas na triagem e gravadas em `content/busca/`; só viram vaga cadastrada quando o usuário escolhe |
 | Revisão independente | Segunda leitura do CV e do pitch (subagente somente leitura, quando houver): grounding factual, cobertura de termos e armadilhas de eco |
 | Armadilha de eco | Palavra de voz ou trecho de 5+ palavras copiado da vaga ou do site da empresa |

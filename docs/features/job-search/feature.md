@@ -27,8 +27,9 @@ branches: [feat/job-search]
 - A skill prepara entrevistas de uma vaga cadastrada (pacote + simulação) e monta relatórios de
   upskill (mapa de calor e plano com recursos pesquisados).
 - `pnpm cv job check <url|arquivo>` limpa a descrição de uma vaga (conteúdo oculto, caracteres
-  invisíveis) e avisa com ⚠ quando há instruções ou texto escondido; `pnpm cv job show <id>` mostra a
-  vaga com a descrição.
+  invisíveis), avisa com ⚠ quando há instruções ou texto escondido e mostra para onde a URL redirecionou
+  (vaga encerrada costuma cair na listagem da empresa); `pnpm cv job show <id>` mostra a vaga com a
+  descrição.
 
 ## Por que
 
@@ -79,14 +80,21 @@ pnpm vitest run tests/posting-guard.test.ts tests/cli.test.ts
   `output/vagas/` não contém o bloco.
 - UAT da skill: pedir "procure vagas de <cargo> remoto" num clone com base fictício e conferir o
   relatório em `content/busca/`.
+- Casos de teste e o UAT de ponta a ponta já feito: `.specs/features/job-search/validation.md`.
 
 ## Pendências
 
-- [ ] Nota de fit gravada na vaga e funil na aba Vagas (próxima fatia).
+- [x] Nota de fit gravada na vaga e funil na aba Vagas — feito em `job-tracking`.
 - [ ] Apagar a pasta local `ai-job-search/` depois da última fatia (nunca commitada).
+- [ ] A busca só pela pesquisa web achou apenas vagas encerradas no UAT; decidir se entra um passo pelas APIs
+  públicas de ATS (Greenhouse, Lever). Detalhe: `.specs/features/job-search/validation.md`, lacuna 2.
 
 ## Histórico
 
+- 2026-12-01 — Validação de ponta a ponta da busca: `job check` passa a mostrar o redirecionamento
+  (ATS redirecionam vaga encerrada para a listagem) e `search.md` o trata como prova de encerrada.
+- 2026-12-01 — A nota de fit passou a ser gravada na vaga e a aparecer no funil da aba Vagas
+  (feature `job-tracking`).
 - 2026-12-01 — Criada: busca, avaliação de fit, revisão independente, entrevista, upskill e
   `pnpm cv job check`/`show` (AD-013).
 

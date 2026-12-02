@@ -25,6 +25,30 @@
       "doc": "features/job-search/feature.md"
     },
     {
+      "slug": "job-tracking",
+      "feature": "Nota de fit e funil na aba Vagas",
+      "descricao": "Nota de fit (0–100) gravada na vaga pela skill, pelo CLI ou pelo diálogo, e funil com taxas e nota média na aba Vagas.",
+      "data": "2026-12-01",
+      "status": "concluido",
+      "areas": [
+        "packages/core",
+        "apps/api",
+        "apps/web",
+        "skills",
+        "tests",
+        "docs"
+      ],
+      "decisoes": [
+        "AD-006",
+        "AD-013"
+      ],
+      "spec": [
+        ".specs/features/job-tracking"
+      ],
+      "planos": [],
+      "doc": "features/job-tracking/feature.md"
+    },
+    {
       "slug": "live-events",
       "feature": "Avisos ao vivo de arquivos e vagas",
       "descricao": "A API avisa as páginas abertas, por SSE, quando currículos, pitches ou vagas mudam, venham da UI, do CLI ou de um agente.",

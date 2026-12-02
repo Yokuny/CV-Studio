@@ -51,7 +51,8 @@ mesma hora.
 ## Ordem
 
 1. Se a vaga veio da web ou de um arquivo, `pnpm cv job check <url|arquivo>` e mostre a linha do guard
-   primeiro. Com ⚠, mostre os trechos e pergunte se continua. Trabalhe sobre o texto limpo, inteiro,
+   primeiro. Com ⚠, mostre os trechos e pergunte se continua. Com `Redirecionado para <url>`, confira se o
+   texto limpo ainda é a vaga (não uma listagem) antes de avaliar. Trabalhe sobre o texto limpo, inteiro,
    nunca sobre um resumo.
 2. Gates (abaixo). Falha é reportada com o trecho da vaga; nunca descarte em silêncio.
 3. Quatro dimensões, nota geral e veredito.
@@ -133,7 +134,11 @@ guard: <linha do veredito>
 <1–2 frases: candidatar, pular ou candidatar com ressalvas>
 ```
 
-Na candidatura, as lacunas desta avaliação são os itens "sem evidência" da rodada de perguntas.
+Na candidatura, as lacunas desta avaliação são os itens "sem evidência" da rodada de perguntas. A nota
+geral é gravada na vaga (`pnpm cv job add|update --fit <nota>`): a aba Vagas mostra a nota com o
+veredito e a nota média de cada etapa do funil, o que permite ver se as notas altas viram entrevista.
+As faixas do veredito estão em `fitVerdict` (`packages/core/src/jobs.ts`); mantenha-as iguais às desta
+tabela.
 
 ## Ligar para a empresa antes?
 

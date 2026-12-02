@@ -161,6 +161,18 @@ export function JobDialog() {
               </SelectContent>
             </Select>
           </Field>
+          <Field id="job-fitScore" label="Nota de fit (0–100)">
+            <Input
+              id="job-fitScore"
+              type="number"
+              min={0}
+              max={100}
+              step={1}
+              placeholder="sem avaliação"
+              value={job.fitScore ?? ''}
+              onChange={(e) => set('fitScore', e.target.value === '' ? null : Number(e.target.value))}
+            />
+          </Field>
           <Field id="job-subject" label="Assunto do email" wide>
             <Input {...text('subject')} maxLength={300} />
             <span className="small-note">Variáveis: {pitchVariables.map((v) => `{{${v.key}}}`).join(' ')}</span>

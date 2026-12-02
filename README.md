@@ -101,6 +101,8 @@ A aba **Pitch** edita o texto puro enviado no corpo do email da versão aberta. 
 
 A aba **Vagas** lista as candidaturas salvas em `data/cv-studio.db` (SQLite local, sem banco externo). Exporte ou importe CSV pelos botões do painel.
 
+Cada vaga pode ter a **nota de fit** (0 a 100) que a IA gravou ao avaliá-la (`pnpm cv job add|update --fit`), mostrada com o veredito (Forte, Boa, Moderada, Fraca, Ruim) e editável no diálogo da vaga. Acima da tabela, o **funil** mostra cadastradas, candidaturas, entrevistas, ofertas e recusadas, com as taxas entre etapas e a nota média de cada uma. O funil usa o status atual de cada vaga: uma vaga recusada depois da entrevista conta só como recusada.
+
 Para enviar, conecte sua conta em **Vagas → Conectar email**. Cada pessoa usa as próprias credenciais:
 
 | Provedor | Autenticação | Guia |

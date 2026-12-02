@@ -23,6 +23,8 @@ export interface Job {
   resumeId: string;
   subject: string;
   status: JobStatus;
+  /** Overall fit score (0–100) from the cv-studio skill's evaluation; null when the job was not evaluated. */
+  fitScore: number | null;
   notes: string;
   /** ISO date (YYYY-MM-DD) of the application; set on the first successful send. */
   appliedAt: string | null;
@@ -71,6 +73,7 @@ export function emptyJob(resumeId = 'base'): JobInput {
     resumeId,
     subject: defaultSubject,
     status: 'rascunho',
+    fitScore: null,
     notes: '',
     appliedAt: null,
   };
@@ -102,11 +105,75 @@ export function parseJob(value: unknown): JobInput | string {
   const status = v.status ?? 'rascunho';
   if (!jobStatuses.includes(status as JobStatus)) return 'Status inválido.';
   job.status = status as JobStatus;
+  // Only a number or a string of digits counts; Number() would turn " ", true or "0x10" into a score.
+  const fit = typeof v.fitScore === 'string' ? v.fitScore.trim() : (v.fitScore ?? null);
+  const fitScore =
+    fit === null || fit === ''
+      ? null
+      : typeof fit === 'number'
+        ? fit
+        : typeof fit === 'string' && /^\d+$/.test(fit)
+          ? Number(fit)
+          : Number.NaN;
+  if (fitScore !== null && !(Number.isInteger(fitScore) && fitScore >= 0 && fitScore <= 100))
+    return 'Nota de fit inválida (use um inteiro de 0 a 100).';
+  job.fitScore = fitScore;
   const appliedAt = v.appliedAt || null;
   if (appliedAt !== null && (typeof appliedAt !== 'string' || !datePattern.test(appliedAt)))
     return 'Data de candidatura inválida (use AAAA-MM-DD).';
   job.appliedAt = appliedAt;
   return job;
+}
+
+export type FitVerdict = 'Forte' | 'Boa' | 'Moderada' | 'Fraca' | 'Ruim';
+
+/** Verdict bands of the skill's fit evaluation (.agents/skills/cv-studio/references/evaluation.md). */
+export function fitVerdict(score: number): FitVerdict {
+  if (score >= 75) return 'Forte';
+  if (score >= 60) return 'Boa';
+  if (score >= 45) return 'Moderada';
+  if (score >= 30) return 'Fraca';
+  return 'Ruim';
+}
+
+export interface FunnelStage {
+  label: string;
+  count: number;
+  /** Average fit score of the stage's jobs that have one; null when none has. */
+  averageFit: number | null;
+}
+
+/**
+ * Application funnel from each job's current status (there is no status history): applications are jobs sent or
+ * past Rascunho, interviews are Entrevista and Oferta. A job rejected after an interview counts only as rejected.
+ */
+export function jobFunnel(jobs: Job[]) {
+  const stage = (label: string, list: Job[]): FunnelStage => {
+    const scores = list.flatMap((j) => (j.fitScore === null ? [] : [j.fitScore]));
+    return {
+      label,
+      count: list.length,
+      averageFit: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null,
+    };
+  };
+  const applied = jobs.filter((j) => j.appliedAt || j.status !== 'rascunho');
+  const interviews = jobs.filter((j) => j.status === 'entrevista' || j.status === 'oferta');
+  const offers = jobs.filter((j) => j.status === 'oferta');
+  const rate = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : null);
+  return {
+    stages: [
+      stage('Cadastradas', jobs),
+      stage('Candidaturas', applied),
+      stage('Entrevistas', interviews),
+      stage('Ofertas', offers),
+    ],
+    rejected: stage(
+      'Recusadas',
+      jobs.filter((j) => j.status === 'recusado'),
+    ),
+    interviewRate: rate(interviews.length, applied.length),
+    offerRate: rate(offers.length, interviews.length),
+  };
 }
 
 /** Keeps only digits; a Brazilian number without country code (10 or 11 digits) gets 55. */
@@ -140,4 +207,5 @@ export const jobCsvColumns = [
   'notes',
   'appliedAt',
   'createdAt',
+  'fitScore',
 ] as const;

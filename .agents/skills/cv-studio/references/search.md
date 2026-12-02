@@ -51,7 +51,11 @@ pnpm cv job check <url>
   procure a mesma vaga na página do empregador e rode o `check` nela; se não der, liste como
   **inacessível** com o erro de uma linha.
 - Uma vaga só é **encerrada** com prova: a página diz que fechou, o prazo passou ou o link redireciona
-  para a listagem. Encerradas não vão para a shortlist.
+  para a listagem. O `check` imprime `Redirecionado para <url>` logo abaixo do veredito sempre que a URL
+  muda, inclusive em saltos inofensivos (`http`→`https`, domínio ou caminho novo da mesma vaga): só conta
+  como encerrada quando o destino é uma listagem ou traz um marcador de erro (`error=true`,
+  `job_not_found`, `error=404`) e o texto limpo não é a vaga. Encerradas não vão para a shortlist. HTTP 404
+  sozinho não é prova: a vaga vai para "Inacessíveis".
 - Guarde de cada vaga: cargo, empresa, local, URL que abre a vaga (não uma listagem com `#fragmento`),
   data de publicação e prazo só se estiverem escritos (nunca deduza), tipo de contratação só se estiver
   escrito.
@@ -106,7 +110,7 @@ Pergunte quais números seguir. Nada é cadastrado sem escolha.
 - **Guardar para depois:** cadastre como Rascunho na versão base, com o texto limpo que o `job check`
   gravou:
   ```sh
-  pnpm cv job add --resume base --role "<cargo>" [--company "<empresa>"] --url <link> --source "<portal ou site>" --notes-file <texto limpo>
+  pnpm cv job add --resume base --role "<cargo>" [--company "<empresa>"] --url <link> --source "<portal ou site>" --fit <nota da triagem> --notes-file <texto limpo>
   ```
   `notes` tem limite de 10000 caracteres: passando disso, grave requisitos e responsabilidades sem
   resumir com palavras suas.

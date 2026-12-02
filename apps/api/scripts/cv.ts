@@ -2,7 +2,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { type Job, type JobInput, jobStatusLabels, jobTitle, parseJob } from '@cv-studio/core/jobs';
+import { fitVerdict, type Job, type JobInput, jobStatusLabels, jobTitle, parseJob } from '@cv-studio/core/jobs';
 import { mailConnected } from '@cv-studio/core/mail';
 import { defaultLayout, slugify, starterMarkdown } from '@cv-studio/core/model';
 import { defaultPitch, pitchLimit } from '@cv-studio/core/pitch';
@@ -30,8 +30,8 @@ const usage = `Uso:
                                                  Limpa e checa a descrição da vaga (conteúdo oculto, caracteres
                                                  invisíveis, instruções) e grava o texto em output/vagas/
   pnpm cv job add --resume <slug> --company "…" --role "…" [--recruiter "…"] [--email …]
-                  [--phone "(11) 99999-9999"] [--url …] [--source …] [--subject "…"] [--notes-file <arquivo>]
-                                                 Cadastra a vaga como rascunho
+                  [--phone "(11) 99999-9999"] [--url …] [--source …] [--subject "…"] [--fit <0-100>]
+                  [--notes-file <arquivo>]       Cadastra a vaga como rascunho (--fit: nota da avaliação de fit; "" apaga)
   pnpm cv job update <id> [os mesmos campos]     Altera os campos da vaga
   pnpm cv job preview <id>                       Mostra o email como será enviado e gera o PDF
   pnpm cv job send <id> --yes                    Envia o email com o PDF (sem --yes, só mostra a prévia)`;
@@ -57,6 +57,7 @@ const jobFields = {
   url: 'jobUrl',
   source: 'source',
   subject: 'subject',
+  fit: 'fitScore',
 } as const;
 
 async function jobInput(values: Record<string, string | boolean | undefined>, current?: JobInput) {
@@ -84,6 +85,7 @@ async function jobCheck(source: string | undefined, out: string | undefined) {
   let raw: string;
   let mode: GuardMode = 'auto';
   let name: string;
+  let redirectedTo = '';
   try {
     if (isUrl) {
       const url = new URL(source);
@@ -91,6 +93,8 @@ async function jobCheck(source: string | undefined, out: string | undefined) {
       const response = await fetch(source, { signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       raw = await response.text();
+      // A closed posting often redirects to the company's job list, which would read as "clean".
+      if (response.redirected) redirectedTo = response.url;
       if (response.headers.get('content-type')?.includes('html')) mode = 'html';
     } else {
       name = path.parse(source).name;
@@ -104,6 +108,8 @@ async function jobCheck(source: string | undefined, out: string | undefined) {
 
   const { text, verdict, findings } = guardPosting(raw, mode);
   console.log(verdict);
+  if (redirectedTo)
+    console.log(`Redirecionado para ${redirectedTo} — confira se ainda é a vaga (pode ter sido encerrada).`);
   const quoted: [string, string[]][] = [
     ['Blocos ocultos', findings.hiddenBlocks],
     ['Linhas com forma de instrução', findings.instructionLike],
@@ -149,8 +155,9 @@ async function jobCommand(sub: string | undefined, positionals: string[], values
     if (!value) throw new Error(`Vaga "${positionals[0] ?? ''}" não encontrada. Veja os ids com: pnpm cv job list`);
     return value;
   };
+  const fit = (j: Job) => (j.fitScore === null ? '' : `${j.fitScore} (${fitVerdict(j.fitScore)})`);
   const describe = (j: Job) =>
-    `#${j.id}  ${jobTitle(j)}  [${jobStatusLabels[j.status]}]  versão ${j.resumeId}${j.recruiterEmail ? `  → ${j.recruiterEmail}` : j.recruiterPhone ? `  → WhatsApp ${j.recruiterPhone}` : ''}`;
+    `#${j.id}  ${jobTitle(j)}  [${jobStatusLabels[j.status]}]${j.fitScore === null ? '' : `  fit ${fit(j)}`}  versão ${j.resumeId}${j.recruiterEmail ? `  → ${j.recruiterEmail}` : j.recruiterPhone ? `  → WhatsApp ${j.recruiterPhone}` : ''}`;
 
   /** The email exactly as it will be sent, with the PDF written to output/pdf for review. */
   const preview = async (j: Job) => {
@@ -198,6 +205,7 @@ async function jobCommand(sub: string | undefined, positionals: string[], values
         ['Empresa', j.company],
         ['Cargo', j.role],
         ['Status', jobStatusLabels[j.status]],
+        ['Fit', fit(j)],
         ['Versão', j.resumeId],
         ['Recrutador(a)', j.recruiterName],
         ['Email', j.recruiterEmail],
@@ -288,6 +296,7 @@ async function main() {
       url: { type: 'string' },
       source: { type: 'string' },
       subject: { type: 'string' },
+      fit: { type: 'string' },
       'notes-file': { type: 'string' },
       file: { type: 'string' },
       out: { type: 'string' },

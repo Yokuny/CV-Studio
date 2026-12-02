@@ -1,5 +1,6 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { promises as fs } from 'node:fs';
+import { createServer } from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -72,10 +73,24 @@ describe('pnpm cv job', () => {
     const added = cv('job', 'add', '--resume', 'base', '--company', 'Acme', '--role', 'Backend', '--email', 'a@b.co');
     expect(added.status).toBe(0);
     expect(added.stdout).toMatch(/#2 {2}Backend — Acme {2}\[Rascunho\]/);
-    const updated = cv('job', 'update', '2', '--recruiter', 'Ana');
+    const updated = cv('job', 'update', '2', '--recruiter', 'Ana', '--fit', '78');
     expect(updated.status).toBe(0);
-    const db = openDatabase(dataDir);
-    expect(db.getJob(2)).toMatchObject({ recruiterName: 'Ana', recruiterEmail: 'a@b.co', status: 'rascunho' });
+    expect(updated.stdout).toMatch(/fit 78 \(Forte\)/);
+    expect(cv('job', 'update', '2', '--fit', '120').stderr).toMatch(/Nota de fit inválida/);
+    let db = openDatabase(dataDir);
+    expect(db.getJob(2)).toMatchObject({
+      recruiterName: 'Ana',
+      recruiterEmail: 'a@b.co',
+      status: 'rascunho',
+      fitScore: 78,
+    });
+    db.close();
+    // Update without --fit keeps the score; --fit "" clears it.
+    cv('job', 'update', '2', '--source', 'LinkedIn');
+    expect(cv('job', 'show', '2').stdout).toMatch(/Fit: +78 \(Forte\)/);
+    cv('job', 'update', '2', '--fit', '');
+    db = openDatabase(dataDir);
+    expect(db.getJob(2)?.fitScore).toBeNull();
     db.close();
   });
 
@@ -107,6 +122,43 @@ describe('pnpm cv job', () => {
 });
 
 describe('pnpm cv job check', () => {
+  it('avisa quando a URL redireciona e sai com 2 em HTTP 404', async () => {
+    // The CLI runs while this process serves the pages, so it cannot be spawned synchronously.
+    const server = createServer((req, res) => {
+      if (req.url === '/vaga/1') res.writeHead(302, { Location: '/vagas?job_not_found' }).end();
+      else if (req.url === '/vagas?job_not_found')
+        res.writeHead(200, { 'Content-Type': 'text/html' }).end('<h1>Vagas abertas</h1>');
+      else res.writeHead(404).end();
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as { port: number };
+    const run = (...args: string[]) =>
+      new Promise<{ status: number | null; stdout: string; stderr: string }>((resolve) => {
+        const child = spawn(path.join(repoRoot, 'node_modules/.bin/tsx'), ['apps/api/scripts/cv.ts', ...args], {
+          cwd: repoRoot,
+          env: { ...process.env, CV_STUDIO_CONTENT_DIR: contentDir, CV_STUDIO_DATA_DIR: dataDir },
+        });
+        let stdout = '';
+        let stderr = '';
+        child.stdout.on('data', (d) => (stdout += d));
+        child.stderr.on('data', (d) => (stderr += d));
+        child.on('close', (status) => resolve({ status, stdout, stderr }));
+      });
+    try {
+      const out = path.join(contentDir, 'lista.txt');
+      const moved = await run('job', 'check', `http://127.0.0.1:${port}/vaga/1`, '--out', out);
+      expect(moved.status).toBe(0);
+      expect(moved.stdout.split('\n')[1]).toBe(
+        `Redirecionado para http://127.0.0.1:${port}/vagas?job_not_found — confira se ainda é a vaga (pode ter sido encerrada).`,
+      );
+      const gone = await run('job', 'check', `http://127.0.0.1:${port}/vaga/2`);
+      expect(gone.status).toBe(2);
+      expect(gone.stderr).toMatch(/HTTP 404/);
+    } finally {
+      server.close();
+    }
+  });
+
   it('limpa um arquivo local, grava o texto e não precisa do banco', async () => {
     const page = path.join(contentDir, 'vaga.html');
     await fs.writeFile(

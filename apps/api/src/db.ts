@@ -35,6 +35,7 @@ const migrations = [
   );
   CREATE INDEX emails_job ON emails(job_id);`,
   `ALTER TABLE jobs ADD COLUMN recruiter_phone TEXT NOT NULL DEFAULT '';`,
+  `ALTER TABLE jobs ADD COLUMN fit_score INTEGER;`,
 ];
 
 type Row = Record<string, string | number | null>;
@@ -50,6 +51,7 @@ const toJob = (r: Row): Job => ({
   resumeId: String(r.resume_id),
   subject: String(r.subject),
   status: String(r.status) as JobStatus,
+  fitScore: r.fit_score === null ? null : Number(r.fit_score),
   notes: String(r.notes),
   appliedAt: r.applied_at === null ? null : String(r.applied_at),
   createdAt: String(r.created_at),
@@ -78,6 +80,7 @@ const params = (job: JobInput) => [
   job.resumeId,
   job.subject,
   job.status,
+  job.fitScore,
   job.notes,
   job.appliedAt,
 ];
@@ -112,7 +115,7 @@ export function openDatabase(dataRoot: string) {
       const { lastInsertRowid } = db
         .prepare(
           `INSERT INTO jobs (company, role, recruiter_name, recruiter_email, recruiter_phone, job_url, source, resume_id,
-            subject, status, notes, applied_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            subject, status, fit_score, notes, applied_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .run(...params(job), createdAt, now());
       return get(Number(lastInsertRowid)) as Job;
@@ -120,7 +123,7 @@ export function openDatabase(dataRoot: string) {
     updateJob(id: number, job: JobInput) {
       db.prepare(
         `UPDATE jobs SET company = ?, role = ?, recruiter_name = ?, recruiter_email = ?, recruiter_phone = ?, job_url = ?, source = ?,
-          resume_id = ?, subject = ?, status = ?, notes = ?, applied_at = ?, updated_at = ? WHERE id = ?`,
+          resume_id = ?, subject = ?, status = ?, fit_score = ?, notes = ?, applied_at = ?, updated_at = ? WHERE id = ?`,
       ).run(...params(job), now(), id);
       return get(id);
     },
