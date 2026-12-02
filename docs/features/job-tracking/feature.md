@@ -82,11 +82,12 @@ Casos de teste (sucesso e falha) com a evidência: `.specs/features/job-tracking
 ## Pendências
 
 - [ ] Histórico de status, se um dia o funil precisar contar recusas depois da entrevista.
-- [ ] Gravações feitas pela API não disparam o evento `jobs` (`apps/api/src/events.ts`): uma segunda aba não
-  vê a mudança até recarregar (causa não investigada). Anterior a esta feature.
+- [x] Gravações feitas pela API não disparavam o evento `jobs` (`apps/api/src/events.ts`): corrigido em
+  `docs/features/live-events/feature.md`.
 
 ## Histórico
 
+- 2026-12-01 — Pendência do evento `jobs` resolvida (`live-events`).
 - 2026-12-01 — Validação: `parseJob` recusa notas que `Number()` aceitava (`" "`, `true`, `[]`, `"0x10"`,
   `"1e1"`; texto em branco apaga) e o teste e2e cobre diálogo, coluna e funil.
 - 2026-12-01 — Criada: nota de fit na vaga, `--fit` no CLI, coluna, diálogo e funil na aba Vagas.
