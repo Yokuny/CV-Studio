@@ -56,6 +56,31 @@ afterEach(async () => {
 });
 
 describe('API local', () => {
+  it('avisa as páginas abertas quando a própria API grava uma vaga', async () => {
+    const abort = new AbortController();
+    const stream = await fetch(`${base}/api/events`, { signal: abort.signal });
+    let text = '';
+    const reader = (stream.body as ReadableStream<Uint8Array>).getReader();
+    const decoder = new TextDecoder();
+    void (async () => {
+      for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read())
+        text += decoder.decode(chunk.value, { stream: true });
+    })().catch(() => {});
+    const jobsEventAfter = async (from: number) => {
+      for (let waited = 0; waited < 2000; waited += 50) {
+        if (text.slice(from).includes('event: jobs')) return true;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      return false;
+    };
+    // Creating the database in beforeEach can still echo an event; let it pass first.
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    const before = text.length;
+    await call('jobs', { method: 'POST', json: { role: 'Backend' } });
+    expect(await jobsEventAfter(before)).toBe(true);
+    abort.abort();
+  });
+
   it('explica a exigência de OAuth2 no Outlook sem culpar a senha', () => {
     expect(mailError({ code: 'EAUTH', responseCode: 535 }, 'outlook')).toMatch(/Entre com Microsoft novamente/);
     expect(mailError({ code: 'EAUTH' }, 'gmail')).toMatch(/senha de app de 16 caracteres/);

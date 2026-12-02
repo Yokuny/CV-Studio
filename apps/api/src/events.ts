@@ -26,8 +26,10 @@ export function contentEvents(root: string, dataRoot: string) {
   ];
   mkdirSync(dataRoot, { recursive: true });
   watchers.push(
+    // Writes from this process, which keeps the database open, were seen (on macOS) only as the journal
+    // SQLite creates and deletes on each write; writes from another process (the CLI) also show cv-studio.db.
     watch(dataRoot, (_type, name) => {
-      if (name === 'cv-studio.db') emit('jobs');
+      if (name === 'cv-studio.db' || name === 'cv-studio.db-journal') emit('jobs');
     }),
   );
   return {
