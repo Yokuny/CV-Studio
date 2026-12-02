@@ -2,6 +2,8 @@
 
 Seu currículo em Markdown, com diagramação ajustável e versões por vaga. Cada pessoa clona o projeto e mantém os próprios currículos, pitches e vagas só no seu computador: nada disso vai para o Git.
 
+Primeira vez? Comece pelo [guia rápido](GUIA-RAPIDO.md).
+
 ## Como funciona
 
 O CV Studio roda **localmente** e usa a IA do seu editor de código (Claude Code, Codex…) como motor: a interface não chama modelos e não pede chaves. A skill `cv-studio` ensina a IA a trabalhar com os arquivos do projeto.
