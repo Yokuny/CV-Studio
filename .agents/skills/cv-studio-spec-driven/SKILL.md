@@ -1,13 +1,12 @@
 ---
 name: cv-studio-spec-driven
-description: Convenções do CV Studio para spec.md, design.md, tasks.md, context.md e decisões AD-NNN em .specs/ — quando o fluxo é obrigatório, onde salvar, prefixo de requisitos, numeração de decisões e ADRs. Complementa a skill tlc-spec-driven (protocolo de fases e Verifier) com as regras locais. Use ao decidir se uma tarefa de desenvolvimento precisa de spec, ao escrever ou revisar spec/design/tasks, ao registrar uma decisão arquitetural ou de produto. Trigger em "spec", "design", "tasks", "planejar feature", "requisitos", "critérios de aceitação", "AD-", "ADR", "registrar decisão".
+description: Convenções do CV Studio para spec.md, design.md, tasks.md, context.md e decisões AD-NNN em .specs/ — quando o fluxo é obrigatório, onde salvar, prefixo de requisitos, numeração de decisões e ADRs. Use ao decidir se uma tarefa de desenvolvimento precisa de spec, ao escrever ou revisar spec/design/tasks, ao registrar uma decisão arquitetural ou de produto. Trigger em "spec", "design", "tasks", "planejar feature", "requisitos", "critérios de aceitação", "AD-", "ADR", "registrar decisão".
 ---
 
 # Spec-driven no CV Studio
 
-O **protocolo** (fases Specify → Design → Tasks → Execute, Verifier independente,
-`validation.md`, lições) é da skill `tlc-spec-driven` (`.agents/skills/tlc-spec-driven/`) — o
-formato dos documentos segue os templates dela. Esta skill cobre só o que é local deste repo.
+Ordem das fases: `spec.md` (o quê e critérios de aceitação) → `design.md` (como) → `tasks.md`
+(passos atômicos com o comando de gate) → execução → `validation.md` (evidência de cada critério).
 O registro pós-implementação (`docs/features/<slug>/feature.md`) é da skill `cv-studio-docs`.
 
 ## Quando o fluxo é obrigatório
@@ -24,8 +23,7 @@ Em dúvida, pergunte ao usuário o tamanho antes de escrever código.
 
 ```
 .specs/
-├── STATE.md                       # decisões AD-NNN + handoff (tlc-spec-driven)
-├── LESSONS.md / lessons.json      # lições do Verifier (geradas por script — não editar à mão)
+├── STATE.md                       # decisões AD-NNN + handoff
 ├── plans/                         # caixa de entrada de planos em andamento
 └── features/<slug>/
     ├── spec.md  context.md  design.md  tasks.md  validation.md
@@ -38,8 +36,7 @@ cita a nova no "Histórico".
 
 ## Convenções locais
 
-- **Idioma**: o corpo em português; títulos de seção podem seguir o template do
-  `tlc-spec-driven` (em inglês).
+- **Idioma**: português.
 - **IDs de requisito**: prefixo de 2–4 letras por feature + número de 2 dígitos (`JOB-01`,
   `PDF-03`). Escolha um prefixo novo que não colida
   (`grep -rhoE '\b[A-Z]{2,4}-[0-9]{2}\b' .specs/features | cut -d- -f1 | sort -u`).

@@ -2,10 +2,31 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "harness-docs",
+      "feature": "Harness de documentação para agentes",
+      "descricao": "Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI.",
+      "data": "2026-12-12",
+      "status": "concluido",
+      "areas": [
+        "harness",
+        "docs",
+        "skills",
+        "infra"
+      ],
+      "decisoes": [
+        "AD-011",
+        "AD-012",
+        "AD-015"
+      ],
+      "spec": [],
+      "planos": [],
+      "doc": "features/harness-docs/feature.md"
+    },
+    {
       "slug": "job-search",
       "feature": "Busca e avaliação de vagas",
       "descricao": "Busca de vagas pela skill, avaliação de fit, revisão independente, entrevista, upskill e o guard pnpm cv job check.",
-      "data": "2026-12-01",
+      "data": "2026-12-12",
       "status": "concluido",
       "areas": [
         "apps/api",
@@ -16,7 +37,8 @@
       "decisoes": [
         "AD-004",
         "AD-012",
-        "AD-013"
+        "AD-013",
+        "AD-014"
       ],
       "spec": [
         ".specs/features/job-search"
@@ -68,26 +90,6 @@
       "spec": [],
       "planos": [],
       "doc": "features/live-events/feature.md"
-    },
-    {
-      "slug": "harness-docs",
-      "feature": "Harness de documentação para agentes",
-      "descricao": "Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI.",
-      "data": "2026-10-22",
-      "status": "concluido",
-      "areas": [
-        "harness",
-        "docs",
-        "skills",
-        "infra"
-      ],
-      "decisoes": [
-        "AD-011",
-        "AD-012"
-      ],
-      "spec": [],
-      "planos": [],
-      "doc": "features/harness-docs/feature.md"
     }
   ],
   "planos_nao_arquivados": [],
@@ -169,6 +171,18 @@
       "id": "AD-013",
       "decisao": "Busca, avaliação de fit, revisão independente, entrevista e upskill (adaptados do ai-job-search, MIT) ficam na skill `cv-studio`; o único có",
       "data": "2026-12-01",
+      "status": "active"
+    },
+    {
+      "id": "AD-014",
+      "decisao": "Na candidatura, todo requisito da vaga sem evidência vira compromisso por padrão (o candidato vai estudá-lo antes do envio), além de comprov",
+      "data": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "AD-015",
+      "decisao": "A skill `tlc-spec-driven` e o store de lições (`.specs/LESSONS.md`, `.specs/lessons.json`, `lessons.py`) saem do repo. A ordem das fases (sp",
+      "data": "2026-12-12",
       "status": "active"
     }
   ]

@@ -75,7 +75,6 @@ Vale para mudanças em código, testes, skills e documentação do projeto (não
 | Spec, design, tasks, validação, contexto | `.specs/features/<slug>/{spec,design,tasks,validation,context}.md` | snapshot congelado do dia em que foi feito |
 | Planos de execução | `.specs/features/<slug>/plans/<YYYY-MM-DD>-<assunto>.md` | congelado; caixa de entrada em `.specs/plans/` |
 | Decisões (`AD-NNN`) | `.specs/STATE.md` (log) e `docs/adr/` (ADR longo, quando a decisão tem contexto ou alternativas que valem registro) | append-only; decisão nova **supersede**, não edita |
-| Lições do Verifier | `.specs/LESSONS.md` / `.specs/lessons.json` | mantido pela skill `tlc-spec-driven` |
 | Contexto de produto | `README.md`, `docs/glossary.md`, `docs/email-*.md` | vivo |
 
 ### 1. Antes de qualquer tarefa — descoberta
@@ -98,7 +97,7 @@ O projeto é trabalhado em equipe: nada vai direto para a `main`. Toda tarefa qu
 
   O `--no-track` impede que um `git push` sem argumentos envie o commit para a `main`. Nome da branch: skill `cv-studio-commit-standards`.
 - **Tarefa pequena** (≤3 passos óbvios, uma área): siga direto, mas registre no fim (seção 3).
-- **Tarefa média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): escreva `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (formato: skill `cv-studio-spec-driven`; execução: skill `tlc-spec-driven`).
+- **Tarefa média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): escreva `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (skill `cv-studio-spec-driven`).
 - Todo plano produzido (plan mode do Claude, plano do Codex/Gemini, plano pedido pelo usuário) é salvo em arquivo no repo: caixa de entrada `.specs/plans/` durante o trabalho, arquivado em `.specs/features/<slug>/plans/` ao concluir. Plano que só existe no chat não existe.
 - Decisão não-óbvia tomada durante o trabalho → nova entrada `AD-NNN` em `.specs/STATE.md` (próximo número livre), no formato das existentes.
 - Mudou de ideia em relação ao plano/design? Anote a divergência no "Histórico" do `feature.md`; não reescreva o plano/spec congelado.
@@ -131,6 +130,5 @@ Canônicas em `.agents/skills/` (espelhadas por symlink em `.claude/skills/`). S
 | `cv-studio-docs` | Início de toda tarefa de código (descoberta) e ao concluir (registro, planos, ajustes) |
 | `cv-studio-spec-driven` | Escrever/revisar `spec.md`, `design.md`, `tasks.md`, decisões `AD-NNN` |
 | `cv-studio-commit-standards` | Mensagem de commit, nome de branch, PR |
-| `tlc-spec-driven` | Execução por fases Specify → Design → Tasks → Execute com Verifier |
 
 Comandos: `pnpm run dev` (UI + API em http://localhost:5173), `pnpm run build`, `pnpm run lint`, `pnpm run check`, `pnpm test`, `pnpm run test:e2e`, `pnpm cv init|list|new|check|pdf`, `pnpm cv job list|show|add|update|check|preview|send`, `pnpm setup:pdf`, `pnpm docs:sync|check|context`. O CI (`.github/workflows/ci.yml`) roda `pnpm run check`, `pnpm test` e `pnpm docs:check`.

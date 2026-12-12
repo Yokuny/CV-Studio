@@ -22,7 +22,7 @@
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "overrides": [
     {
-      "includes": ["docs/index.json", ".specs/lessons.json"],
+      "includes": ["docs/index.json"],
       "linter": { "enabled": false },
       "formatter": { "enabled": false },
       "assist": { "enabled": false }

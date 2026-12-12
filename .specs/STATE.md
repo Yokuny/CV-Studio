@@ -118,6 +118,14 @@ a entrada abaixo é o resumo. Decisão nova entra no fim, com o próximo número
 - **Date**: 2026-12-12
 - **Status**: active
 
+### AD-015
+- **Decision**: A skill `tlc-spec-driven` e o store de lições (`.specs/LESSONS.md`, `.specs/lessons.json`, `lessons.py`) saem do repo. A ordem das fases (spec → design → tasks → execução → validation) fica descrita na própria `cv-studio-spec-driven`.
+- **Reason**: menos conceitos no harness. Os documentos em `.specs/` e as ADs cobrem o que é necessário, e o store de lições nunca passou da fase de candidatas.
+- **Trade-off**: perde-se o Verifier formal e a lição candidata L-001 (validar a forma do número antes de `Number()` no `parseJob`).
+- **Scope**: `.agents/skills/`, `.claude/skills/`, `.specs/`, `AGENTS.md`, `CLAUDE.md`, `biome.json`.
+- **Date**: 2026-12-12
+- **Status**: active
+
 ## Handoff
 
 _Nada pendente._
