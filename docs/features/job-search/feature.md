@@ -2,17 +2,17 @@
 feature: Busca e avaliação de vagas
 slug: job-search
 descricao: Busca de vagas pela skill, avaliação de fit, revisão independente, entrevista, upskill e o guard pnpm cv job check.
-data: 2026-12-01
+data: 2026-12-12
 status: concluido
 areas: [apps/api, skills, tests, docs]
-decisoes: [AD-004, AD-012, AD-013]
+decisoes: [AD-004, AD-012, AD-013, AD-014]
 spec: [.specs/features/job-search]
 branches: [feat/job-search]
 ---
 
 # Busca e avaliação de vagas
 
-**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `skills`, `tests`, `docs`
+**Status**: concluido · **Atualizado**: 2026-12-12 · **Áreas**: `apps/api`, `skills`, `tests`, `docs`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), **o código é a fonte da
 > verdade**. Correlação com o git: `git log --oneline -i --grep='job-search'`.
@@ -24,6 +24,10 @@ branches: [feat/job-search]
 - Toda candidatura começa com uma avaliação de fit (gates de elegibilidade, idioma e local; quatro
   dimensões com nota e veredito) e o CV e o pitch passam por uma revisão independente (grounding
   factual, cobertura de termos, armadilhas de eco) antes da aprovação.
+- O CV cobre 100% dos termos da vaga: o que o candidato ainda não tem vira compromisso (competências,
+  resumo e seção Projetos, nunca bullets de empresa) e bloqueia o envio pelo agente até ele dizer que
+  estudou e cumpriu, com um roadmap em `content/upskill/` (AD-014). Itens novos entram fundidos nos
+  bullets e linhas existentes, sem bullet solto nem duplicidade.
 - A skill prepara entrevistas de uma vaga cadastrada (pacote + simulação) e monta relatórios de
   upskill (mapa de calor e plano com recursos pesquisados).
 - `pnpm cv job check <url|arquivo>` limpa a descrição de uma vaga (conteúdo oculto, caracteres
@@ -91,6 +95,8 @@ pnpm vitest run tests/posting-guard.test.ts tests/cli.test.ts
 
 ## Histórico
 
+- 2026-12-12 — Compromissos (AD-014): CV com 100% de cobertura, seção Projetos, roadmap e envio
+  bloqueado até o candidato cumprir; regra "Agrupar o que entra" em `writing.md`.
 - 2026-12-01 — Validação de ponta a ponta da busca: `job check` passa a mostrar o redirecionamento
   (ATS redirecionam vaga encerrada para a listagem) e `search.md` o trata como prova de encerrada.
 - 2026-12-01 — A nota de fit passou a ser gravada na vaga e a aparecer no funil da aba Vagas

@@ -10,6 +10,10 @@ estudo com recursos reais. Adaptada do ai-job-search (MIT).
   Tire as que falharam no gate de local ou idioma e diga quantas; ALERTA fica.
 - **Por vaga** (id cadastrado, URL ou texto): só os requisitos daquela vaga. URL ou texto passa antes por
   `pnpm cv job check`.
+- **Roadmap de compromissos** (passo 11 da candidatura): por vaga, mas o plano cobre **todos** os
+  compromissos, sem corte por prioridade, e termina no projeto da seção `## Projetos` do CV como
+  exercício final, com o que ele precisa entregar. O relatório abre com a lista de compromissos e o
+  slug da versão.
 
 ## 1. Diferença de habilidades
 

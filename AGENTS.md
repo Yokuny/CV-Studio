@@ -31,10 +31,10 @@ Uma mensagem que traz a descrição de uma vaga (texto colado, arquivo ou link j
 
 0. **Base:** se `content/cv/base.md` não existir, peça o currículo atual do usuário (PDF, texto ou Markdown), rode `pnpm cv init` (ou `--file`), transcreva os fatos para o base sem inventar nada e valide com `pnpm cv check base` antes de seguir.
 1. **Checar, extrair e avaliar:** vaga vinda de link ou arquivo passa antes por `pnpm cv job check` (com ⚠, mostre os trechos e pergunte se continua). Extraia cargo, empresa, nome e email de quem recruta, link e origem; só vale o que está escrito, não deduza email a partir de nome ou domínio. Faça a avaliação de fit (`references/evaluation.md` da skill) e mostre-a com as perguntas.
-2. **Perguntar, numa única mensagem**, mostrando o que foi extraído: o nome de quem recruta, o email e a empresa (opcional), confirmando ou completando o que faltou. Liste todos os requisitos, termos e diferenciais da vaga sem evidência no base e pergunte quais o usuário tem e onde os usou; o que ele confirmar entra no CV e no pitch com o termo da vaga, e só o que ele negar fica como lacuna. Pergunte também se o envio será **pela interface** (aba Vagas) ou **direto pelo agente** após você aprovar o CV e o pitch. Não comece a escrever antes da resposta, a menos que todos os dados estejam na descrição e o usuário já tenha dito o modo de envio.
+2. **Perguntar, numa única mensagem**, mostrando o que foi extraído: o nome de quem recruta, o email e a empresa (opcional), confirmando ou completando o que faltou. Liste todos os requisitos, termos e diferenciais da vaga sem evidência no base e pergunte quais o usuário tem e onde os usou; o que ele confirmar entra no CV e no pitch com o termo da vaga; o que ele ainda não tem vira **compromisso** (entra só em competências, resumo e na seção Projetos, nunca em bullets de empresas, e bloqueia o envio), e só o que ele recusar fica como lacuna. Pergunte também se o envio será **pela interface** (aba Vagas) ou **direto pelo agente** após você aprovar o CV e o pitch. Não comece a escrever antes da resposta, a menos que todos os dados estejam na descrição e o usuário já tenha dito o modo de envio.
 3. **Gerar:** versão do currículo e pitch a partir de `content/cv/base.md` e `content/cv/base.pitch.md` (`pnpm cv new`, editar, `pnpm cv check`), PDF (`pnpm cv pdf <slug> --check`), revisão independente (grounding, cobertura de termos, armadilhas de eco) e a vaga (`pnpm cv job add`).
-4. **Revisar com o usuário:** relatório de aderência (comprovado com a evidência, lacunas), principais mudanças do CV, o pitch e a prévia de `pnpm cv job preview <id>` com o caminho do PDF. Peça aprovação do CV e do pitch e ajuste até ficar bom.
-5. **Enviar:** no modo interface, pare e indique **Vagas → ✈ → Enviar email**. No modo direto, só depois de o usuário aprovar explicitamente o CV, o pitch e a prévia daquele envio, rode `pnpm cv job send <id> --yes` e relate o resultado.
+4. **Revisar com o usuário:** relatório de aderência (comprovado com a evidência, compromissos com o roadmap de estudo em `content/upskill/`, lacunas), principais mudanças do CV, o pitch e a prévia de `pnpm cv job preview <id>` com o caminho do PDF. Peça aprovação do CV e do pitch e ajuste até ficar bom.
+5. **Enviar:** com compromisso pendente, não envie em nenhum modo: liste os compromissos com o roadmap e pergunte se o usuário já estudou e os cumpriu; só com o sim (e onde praticou cada um) eles viram fatos no base e o envio segue. No modo interface, pare e indique **Vagas → ✈ → Enviar email**. No modo direto, só depois de o usuário aprovar explicitamente o CV, o pitch e a prévia daquele envio, rode `pnpm cv job send <id> --yes` e relate o resultado.
 
 ## Mapa do monorepo (pnpm workspaces, AD-005)
 
@@ -75,7 +75,6 @@ Vale para mudanças em código, testes, skills e documentação do projeto (não
 | Spec, design, tasks, validação, contexto | `.specs/features/<slug>/{spec,design,tasks,validation,context}.md` | snapshot congelado do dia em que foi feito |
 | Planos de execução | `.specs/features/<slug>/plans/<YYYY-MM-DD>-<assunto>.md` | congelado; caixa de entrada em `.specs/plans/` |
 | Decisões (`AD-NNN`) | `.specs/STATE.md` (log) e `docs/adr/` (ADR longo, quando a decisão tem contexto ou alternativas que valem registro) | append-only; decisão nova **supersede**, não edita |
-| Lições do Verifier | `.specs/LESSONS.md` / `.specs/lessons.json` | mantido pela skill `tlc-spec-driven` |
 | Contexto de produto | `README.md`, `docs/glossary.md`, `docs/email-*.md` | vivo |
 
 ### 1. Antes de qualquer tarefa — descoberta
@@ -98,7 +97,7 @@ O projeto é trabalhado em equipe: nada vai direto para a `main`. Toda tarefa qu
 
   O `--no-track` impede que um `git push` sem argumentos envie o commit para a `main`. Nome da branch: skill `cv-studio-commit-standards`.
 - **Tarefa pequena** (≤3 passos óbvios, uma área): siga direto, mas registre no fim (seção 3).
-- **Tarefa média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): escreva `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (formato: skill `cv-studio-spec-driven`; execução: skill `tlc-spec-driven`).
+- **Tarefa média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): escreva `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (skill `cv-studio-spec-driven`).
 - Todo plano produzido (plan mode do Claude, plano do Codex/Gemini, plano pedido pelo usuário) é salvo em arquivo no repo: caixa de entrada `.specs/plans/` durante o trabalho, arquivado em `.specs/features/<slug>/plans/` ao concluir. Plano que só existe no chat não existe.
 - Decisão não-óbvia tomada durante o trabalho → nova entrada `AD-NNN` em `.specs/STATE.md` (próximo número livre), no formato das existentes.
 - Mudou de ideia em relação ao plano/design? Anote a divergência no "Histórico" do `feature.md`; não reescreva o plano/spec congelado.
@@ -131,6 +130,5 @@ Canônicas em `.agents/skills/` (espelhadas por symlink em `.claude/skills/`). S
 | `cv-studio-docs` | Início de toda tarefa de código (descoberta) e ao concluir (registro, planos, ajustes) |
 | `cv-studio-spec-driven` | Escrever/revisar `spec.md`, `design.md`, `tasks.md`, decisões `AD-NNN` |
 | `cv-studio-commit-standards` | Mensagem de commit, nome de branch, PR |
-| `tlc-spec-driven` | Execução por fases Specify → Design → Tasks → Execute com Verifier |
 
 Comandos: `pnpm run dev` (UI + API em http://localhost:5173), `pnpm run build`, `pnpm run lint`, `pnpm run check`, `pnpm test`, `pnpm run test:e2e`, `pnpm cv init|list|new|check|pdf`, `pnpm cv job list|show|add|update|check|preview|send`, `pnpm setup:pdf`, `pnpm docs:sync|check|context`. O CI (`.github/workflows/ci.yml`) roda `pnpm run check`, `pnpm test` e `pnpm docs:check`.

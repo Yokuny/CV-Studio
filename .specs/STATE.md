@@ -110,6 +110,22 @@ a entrada abaixo é o resumo. Decisão nova entra no fim, com o próximo número
 - **Date**: 2026-12-01
 - **Status**: active
 
+### AD-014
+- **Decision**: Na candidatura, todo requisito da vaga sem evidência vira **compromisso** por padrão (o candidato vai estudá-lo antes do envio), além de comprovado e lacuna (lacuna só se ele recusar). O compromisso entra no CV com o termo da vaga só onde o estudo pode torná-lo verdade: competências técnicas, resumo e a seção `## Projetos`, com o projeto do roadmap. Nunca em bullet ou stack de empresa real, nem como métrica, cargo, data, formação ou certificado, e sem dizer que está em estudo. Versão com compromisso pendente não é enviada pelo agente: ele mostra o roadmap (`content/upskill/`) e só libera quando o candidato diz que cumpriu e onde praticou cada item, que então entra no base. Os compromissos ficam nas notas da vaga.
+- **Reason**: o usuário quer CVs com 100% de cobertura da vaga e se compromete a aprender o que falta. Habilidade e projeto se tornam verdade com o estudo; um trabalho numa empresa no passado, não. Por isso só esses lugares.
+- **Trade-off**: o bloqueio é só do agente: o botão Enviar da aba Vagas e o `job send` não sabem o que é compromisso. A nota de fit continua sendo a avaliação honesta do perfil atual, não os 100% de cobertura.
+- **Scope**: `.agents/skills/cv-studio` (`SKILL.md`, `references/writing.md`, `upskill.md`, `evaluation.md`, `system.md`), `AGENTS.md`.
+- **Date**: 2026-12-12
+- **Status**: active
+
+### AD-015
+- **Decision**: A skill `tlc-spec-driven` e o store de lições (`.specs/LESSONS.md`, `.specs/lessons.json`, `lessons.py`) saem do repo. A ordem das fases (spec → design → tasks → execução → validation) fica descrita na própria `cv-studio-spec-driven`.
+- **Reason**: menos conceitos no harness. Os documentos em `.specs/` e as ADs cobrem o que é necessário, e o store de lições nunca passou da fase de candidatas.
+- **Trade-off**: perde-se o Verifier formal e a lição candidata L-001 (validar a forma do número antes de `Number()` no `parseJob`).
+- **Scope**: `.agents/skills/`, `.claude/skills/`, `.specs/`, `AGENTS.md`, `CLAUDE.md`, `biome.json`.
+- **Date**: 2026-12-12
+- **Status**: active
+
 ## Handoff
 
 _Nada pendente._
