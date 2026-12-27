@@ -2,16 +2,16 @@
 feature: Harness de documentação para agentes
 slug: harness-docs
 descricao: Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI.
-data: 2026-12-12
+data: 2026-12-27
 status: concluido
 areas: [harness, docs, skills, infra]
-decisoes: [AD-011, AD-012, AD-015]
-branches: [chore/harness-docs]
+decisoes: [AD-011, AD-012, AD-015, AD-016]
+branches: [chore/harness-docs, chore/agents-enxuto]
 ---
 
 # Harness de documentação para agentes
 
-**Status**: concluido · **Atualizado**: 2026-12-12 · **Áreas**: `harness`, `docs`, `skills`, `infra`
+**Status**: concluido · **Atualizado**: 2026-12-27 · **Áreas**: `harness`, `docs`, `skills`, `infra`
 
 > Documento vivo. Onde divergir de planos (congelados), **o código é a fonte da verdade** — e este
 > doc aponta o arquivo exato. Correlação com o git: `git log --oneline -i --grep='harness-docs'`.
@@ -70,6 +70,7 @@ pnpm run check
 
 ## Histórico
 
+- 2026-12-27 — `AGENTS.md` e `CLAUDE.md` enxutos, sem mudar regras; procedimento e detalhe ficam nas skills, nos ADRs e nos `feature.md` (AD-016).
 - 2026-12-12 — Removidos a skill `tlc-spec-driven` e o store de lições (AD-015).
 - 2026-10-22 — Harness trazido do projeto CRM e adaptado ao CV Studio; `docs/decisions.md` dividido em `docs/adr/` + log `AD-001..AD-012`.
 

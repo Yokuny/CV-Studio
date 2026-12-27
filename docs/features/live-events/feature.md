@@ -2,7 +2,7 @@
 feature: Avisos ao vivo de arquivos e vagas
 slug: live-events
 descricao: A API avisa as páginas abertas, por SSE, quando currículos, pitches ou vagas mudam, venham da UI, do CLI ou de um agente.
-data: 2026-12-01
+data: 2026-12-27
 status: concluido
 areas: [apps/api, apps/web, tests]
 decisoes: [AD-002, AD-005, AD-006, AD-011]
@@ -10,7 +10,7 @@ decisoes: [AD-002, AD-005, AD-006, AD-011]
 
 # Avisos ao vivo de arquivos e vagas
 
-**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`, `tests`
+**Status**: concluido · **Atualizado**: 2026-12-27 · **Áreas**: `apps/api`, `apps/web`, `tests`
 
 > Documento vivo. Onde divergir dos ADRs, **o código é a fonte da verdade**. Correlação com o git:
 > `git log --oneline -i --grep='live-events'`.
@@ -44,6 +44,9 @@ recarga da aba (que lê o banco) não gera evento nem loop.
 ### `apps/web`
 
 - `apps/web/src/main.tsx` — assina `/api/events`; `changed` relê os arquivos, `jobs` recarrega `useJobs`.
+- `apps/web/vite.config.ts` — `localApi` carrega a API pelo SSR do Vite em `/api` e a recria quando `apps/api/src`
+  ou `packages/core/src` mudam; `contentWithoutReload`, com o `@source not` de `apps/web/src/index.css`, evita que
+  gravar em `content/cv` recarregue a página.
 
 ### `tests`
 
@@ -64,6 +67,7 @@ pnpm vitest run tests/api.test.ts
 
 ## Histórico
 
+- 2026-12-27 — Registrado aqui o papel de `localApi` e `contentWithoutReload`, que estava no `AGENTS.md`.
 - 2026-12-01 — Registro criado. O watcher de `data/` passa a aceitar `cv-studio.db-journal`: no macOS, as
   gravações da própria API (outra aba, `curl`) não disparavam `jobs` e uma segunda aba ficava desatualizada; as do
   CLI disparavam. O teste de `tests/api.test.ts` falhou antes da correção no macOS (não verificado em Linux) e a

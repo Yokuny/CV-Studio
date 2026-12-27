@@ -126,6 +126,14 @@ a entrada abaixo é o resumo. Decisão nova entra no fim, com o próximo número
 - **Date**: 2026-12-12
 - **Status**: active
 
+### AD-016
+- **Decision**: `AGENTS.md` guarda só o que toda sessão precisa: regras que não podem falhar, gatilho da candidatura, protocolo resumido, mapa e comandos. Procedimento fica na skill; detalhe técnico, no ADR ou no `feature.md`. `CLAUDE.md` traz só o que é do Claude Code.
+- **Reason**: o arquivo é lido inteiro em toda sessão e repetia as skills e os ADRs, com risco de as cópias divergirem.
+- **Trade-off**: um agente que não carrega skills precisa abrir o `SKILL.md` para ter o passo a passo da candidatura.
+- **Scope**: `AGENTS.md`, `CLAUDE.md`, `docs/features/live-events/feature.md`.
+- **Date**: 2026-12-27
+- **Status**: active
+
 ## Handoff
 
 _Nada pendente._
