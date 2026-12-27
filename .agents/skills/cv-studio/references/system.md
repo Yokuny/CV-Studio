@@ -58,7 +58,7 @@ Usa as mesmas regras da API local (`apps/api/src/repository.ts`, `apps/api/src/c
 | `# Nome` | Único H1, primeira linha |
 | Parágrafo logo após o H1 | Vira o **subtítulo** (estilo próprio): cargo e palavras-chave |
 | Parágrafo seguinte | Contatos em links Markdown: `[texto](mailto:…)`, `[texto](tel:+55…)`, `[LinkedIn](https://…)`, separados por ` · ` |
-| `## Seção` | Seções, com linha inferior: Resumo profissional, Competências técnicas, Experiência profissional, Formação acadêmica, Informações adicionais |
+| `## Seção` | Seções, com linha inferior: Resumo profissional, Competências técnicas, Experiência profissional, Projetos (compromissos, `writing.md`), Formação acadêmica, Informações adicionais |
 | `### Cargo — Empresa` | Uma experiência |
 | `**Mmm/AAAA – Presente**` | Período, em linha própria logo após o H3 |
 | `- bullet` | Realizações |

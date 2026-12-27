@@ -2,16 +2,16 @@
 feature: Harness de documentação para agentes
 slug: harness-docs
 descricao: Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI.
-data: 2026-10-22
+data: 2026-12-12
 status: concluido
 areas: [harness, docs, skills, infra]
-decisoes: [AD-011, AD-012]
+decisoes: [AD-011, AD-012, AD-015]
 branches: [chore/harness-docs]
 ---
 
 # Harness de documentação para agentes
 
-**Status**: concluido · **Atualizado**: 2026-10-22 · **Áreas**: `harness`, `docs`, `skills`, `infra`
+**Status**: concluido · **Atualizado**: 2026-12-12 · **Áreas**: `harness`, `docs`, `skills`, `infra`
 
 > Documento vivo. Onde divergir de planos (congelados), **o código é a fonte da verdade** — e este
 > doc aponta o arquivo exato. Correlação com o git: `git log --oneline -i --grep='harness-docs'`.
@@ -22,7 +22,7 @@ branches: [chore/harness-docs]
 - `pnpm docs:sync` gera o gateway `docs/index.md`/`docs/index.json` a partir dos `feature.md`, das decisões e dos planos; `pnpm docs:check` valida no CI; `pnpm docs:context` resume no início da sessão do Claude Code.
 - Decisões viraram um log `AD-NNN` em `.specs/STATE.md`, com o texto longo das 12 decisões anteriores em `docs/adr/` (antigo `docs/decisions.md`).
 - Planos do plan mode do Claude nascem em `.specs/plans/` e são arquivados por feature.
-- Skills `cv-studio-docs`, `cv-studio-spec-driven`, `cv-studio-commit-standards` e `tlc-spec-driven` (com o `lessons.py` e o store de lições vazio).
+- Skills `cv-studio-docs`, `cv-studio-spec-driven` e `cv-studio-commit-standards` (a `tlc-spec-driven` e o store de lições saíram em AD-015).
 
 ## Por que
 
@@ -37,7 +37,7 @@ pessoais e nunca é documentada nem commitada (AD-012). O envio de email continu
 
 - `scripts/docs/sync-docs.mjs` — gera e valida o gateway (frontmatter, áreas, `AD-NNN`, specs, seções obrigatórias). Áreas aceitas: workspaces de `apps/` e `packages/` mais `EXTRA_AREAS`.
 - `.claude/settings.json` — `plansDirectory: .specs/plans` e hook `SessionStart` com `--context`.
-- `.specs/STATE.md` (decisões e handoff), `.specs/plans/README.md`, `.specs/LESSONS.md`/`.specs/lessons.json` (só via `lessons.py`).
+- `.specs/STATE.md` (decisões e handoff), `.specs/plans/README.md`.
 - `AGENTS.md` (fonte única), `CLAUDE.md` (importa e acrescenta o específico do Claude), `GEMINI.md` (symlink).
 
 ### `docs`
@@ -47,12 +47,12 @@ pessoais e nunca é documentada nem commitada (AD-012). O envio de email continu
 
 ### `skills`
 
-- `.agents/skills/cv-studio-docs`, `cv-studio-spec-driven`, `cv-studio-commit-standards`, `tlc-spec-driven`, com symlinks em `.claude/skills/`.
+- `.agents/skills/cv-studio-docs`, `cv-studio-spec-driven`, `cv-studio-commit-standards`, com symlinks em `.claude/skills/`.
 
 ### `infra`
 
 - `.github/workflows/ci.yml` — `pnpm run check`, `pnpm test` e `pnpm docs:check`.
-- `biome.json` — `docs/index.json` e `.specs/lessons.json` (gerados) fora do Biome.
+- `biome.json` — `docs/index.json` (gerado) fora do Biome.
 
 ## Como testar
 
@@ -70,6 +70,7 @@ pnpm run check
 
 ## Histórico
 
+- 2026-12-12 — Removidos a skill `tlc-spec-driven` e o store de lições (AD-015).
 - 2026-10-22 — Harness trazido do projeto CRM e adaptado ao CV Studio; `docs/decisions.md` dividido em `docs/adr/` + log `AD-001..AD-012`.
 
 ## Referências

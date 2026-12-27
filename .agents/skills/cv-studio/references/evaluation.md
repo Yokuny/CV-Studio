@@ -134,7 +134,8 @@ guard: <linha do veredito>
 <1–2 frases: candidatar, pular ou candidatar com ressalvas>
 ```
 
-Na candidatura, as lacunas desta avaliação são os itens "sem evidência" da rodada de perguntas. A nota
+Na candidatura, as lacunas desta avaliação são os itens "sem evidência" da rodada de perguntas; os que o
+candidato não tiver viram compromissos (SKILL.md) e não mudam a nota. A nota
 geral é gravada na vaga (`pnpm cv job add|update --fit <nota>`): a aba Vagas mostra a nota com o
 veredito e a nota média de cada etapa do funil, o que permite ver se as notas altas viram entrevista.
 As faixas do veredito estão em `fitVerdict` (`packages/core/src/jobs.ts`); mantenha-as iguais às desta
