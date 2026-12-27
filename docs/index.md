@@ -18,26 +18,27 @@ _Nenhum._
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Harness de documentação para agentes](features/harness-docs/feature.md) | Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI. | concluido | 2026-12-12 | `harness` `docs` `skills` `infra` | — | — |
+| [Harness de documentação para agentes](features/harness-docs/feature.md) | Protocolo de descoberta e registro para agentes, gateway docs/index gerado, log AD-NNN, skills de spec e commit e checagem no CI. | concluido | 2026-12-27 | `harness` `docs` `skills` `infra` | — | — |
+| [Avisos ao vivo de arquivos e vagas](features/live-events/feature.md) | A API avisa as páginas abertas, por SSE, quando currículos, pitches ou vagas mudam, venham da UI, do CLI ou de um agente. | concluido | 2026-12-27 | `apps/api` `apps/web` `tests` | — | — |
 | [Busca e avaliação de vagas](features/job-search/feature.md) | Busca de vagas pela skill, avaliação de fit, revisão independente, entrevista, upskill e o guard pnpm cv job check. | concluido | 2026-12-12 | `apps/api` `skills` `tests` `docs` | [spec](../.specs/features/job-search) | — |
 | [Nota de fit e funil na aba Vagas](features/job-tracking/feature.md) | Nota de fit (0–100) gravada na vaga pela skill, pelo CLI ou pelo diálogo, e funil com taxas e nota média na aba Vagas. | concluido | 2026-12-01 | `packages/core` `apps/api` `apps/web` `skills` `tests` `docs` | [spec](../.specs/features/job-tracking) | — |
-| [Avisos ao vivo de arquivos e vagas](features/live-events/feature.md) | A API avisa as páginas abertas, por SSE, quando currículos, pitches ou vagas mudam, venham da UI, do CLI ou de um agente. | concluido | 2026-12-01 | `apps/api` `apps/web` `tests` | — | — |
 
 ## Por área
 
-- **`apps/api`** — [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md), [live-events](features/live-events/feature.md)
-- **`apps/web`** — [job-tracking](features/job-tracking/feature.md), [live-events](features/live-events/feature.md)
+- **`apps/api`** — [live-events](features/live-events/feature.md), [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md)
+- **`apps/web`** — [live-events](features/live-events/feature.md), [job-tracking](features/job-tracking/feature.md)
 - **`docs`** — [harness-docs](features/harness-docs/feature.md), [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md)
 - **`harness`** — [harness-docs](features/harness-docs/feature.md)
 - **`infra`** — [harness-docs](features/harness-docs/feature.md)
 - **`packages/core`** — [job-tracking](features/job-tracking/feature.md)
 - **`skills`** — [harness-docs](features/harness-docs/feature.md), [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md)
-- **`tests`** — [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md), [live-events](features/live-events/feature.md)
+- **`tests`** — [live-events](features/live-events/feature.md), [job-search](features/job-search/feature.md), [job-tracking](features/job-tracking/feature.md)
 
 ## Decisões recentes
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-016** (2026-12-27, active) — `AGENTS.md` guarda só o que toda sessão precisa: regras que não podem falhar, gatilho da candidatura, protocolo resumido, mapa e comandos. P
 - **AD-015** (2026-12-12, active) — A skill `tlc-spec-driven` e o store de lições (`.specs/LESSONS.md`, `.specs/lessons.json`, `lessons.py`) saem do repo. A ordem das fases (sp
 - **AD-014** (2026-12-12, active) — Na candidatura, todo requisito da vaga sem evidência vira compromisso por padrão (o candidato vai estudá-lo antes do envio), além de comprov
 - **AD-013** (2026-12-01, active) — Busca, avaliação de fit, revisão independente, entrevista e upskill (adaptados do ai-job-search, MIT) ficam na skill `cv-studio`; o único có
@@ -47,7 +48,6 @@ _Nenhum._
 - **AD-009** (2026-10-08, active) — Gmail/custom com senha de app e "Salvar e testar" que autentica antes de substituir a conta; a UI só mostra conectado com `verified`.
 - **AD-008** (2026-10-08, active) — Outlook por OAuth2 com código de dispositivo, client ID próprio em `.env.local` e tokens renovados na API, gravados em `data/mail-account.js
 - **AD-007** (2026-10-08, active (geração do anexo: AD-010; envio por agente: AD-011)) — Pitch por versão em `content/cv/<slug>.pitch.md` (texto puro com variáveis), até 20 pitches; envio SMTP com nodemailer e o currículo em PDF
-- **AD-006** (2026-10-08, active) — Vagas e envios em `node:sqlite` (`data/cv-studio.db`, journal DELETE, migrações por `user_version`), com exportação/importação CSV.
 
 ## Outros documentos
 
